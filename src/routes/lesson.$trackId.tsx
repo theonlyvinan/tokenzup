@@ -186,7 +186,7 @@ function Lesson() {
                       : reveal && picked
                         ? "bg-magenta/15 ring-magenta depth-card"
                         : picked
-                          ? "bg-primary/15 ring-primary depth-card"
+                          ? "bg-card ring-2 ring-primary depth-card shadow-sm"
                           : "glass ring-border hover:-translate-y-0.5"
                   }`}
                   style={{ animationDelay: `${n * 45}ms` }}
