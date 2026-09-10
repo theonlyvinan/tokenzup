@@ -90,10 +90,10 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
                 <button
                   key={a}
                   onClick={() => setAvatar(a)}
-                  className={`grid aspect-square place-items-center rounded-2xl text-3xl ring-1 transition-transform active:scale-95 ${
+                  className={`grid aspect-square place-items-center rounded-2xl text-3xl ring-1 transition-all active:scale-95 ${
                     avatar === a
-                      ? "bg-primary/20 ring-2 ring-primary"
-                      : "glass ring-border"
+                      ? "bg-primary/20 ring-2 ring-primary depth-button"
+                      : "glass ring-border hover:shadow-md"
                   }`}
                 >
                   {a}
@@ -103,7 +103,7 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
             <button
               disabled={!avatar}
               onClick={() => setStep(1)}
-              className="mt-auto mb-12 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground disabled:opacity-40"
+              className="mt-auto mb-12 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground depth-button transition-all active:scale-[0.98] active:depth-button-active disabled:opacity-40 disabled:shadow-none"
             >
               That's me
             </button>
