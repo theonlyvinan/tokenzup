@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "TokenUp" },
+      { title: "TokenzUp" },
       {
         name: "description",
         content: "Token literacy for teens: tokens, prompts, and picking the right AI tool.",
