@@ -10,3 +10,4 @@
 - [x] Improve Model Match around model effort, token cost, and prompting
 - [x] Change completed track progress segments to gray
 - [x] Refine the mascot with a white face panel and black eye details
+- [ ] Add teen-safe AI safety questions about depression, loneliness, exclusion, and getting human help
