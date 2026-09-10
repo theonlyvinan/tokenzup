@@ -437,7 +437,7 @@ function TrackMap() {
                   <span className="text-primary">→</span>
                 </Link>
               )}
-              </>
+              </div>
             );
           })}
         </div>
