@@ -138,13 +138,19 @@ function TokenExplainer() {
         id="token-explainer-title"
         className="mt-4 font-display text-3xl font-semibold leading-tight"
       >
-        AI sees chunks, not words.
+        What are prompts and tokens?
       </h1>
 
-      <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <div className="mt-4 rounded-2xl border border-border bg-card p-4">
+        <p className="text-sm leading-relaxed text-foreground/90">
+          A <strong>prompt</strong> is what you type to tell the AI what you want. A <strong>token</strong> is the small chunk the AI actually reads — sometimes a word, sometimes just part of one.
+        </p>
+      </div>
+
+      <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
         <div className="border-b border-border bg-muted/60 px-4 py-3">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            You type
+            Your prompt
           </p>
           <p key={`sentence-${demo}`} className="mt-1 animate-token-sentence font-display text-lg font-semibold">
             “{current?.sentence}”
