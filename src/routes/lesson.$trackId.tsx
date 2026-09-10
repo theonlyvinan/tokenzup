@@ -122,16 +122,27 @@ function Lesson() {
         <header className="flex items-center justify-between">
           <Link
             to="/"
-            className="grid size-9 place-items-center rounded-full glass text-lg"
+            className="grid size-9 place-items-center rounded-full glass text-lg transition-all active:scale-95 active:depth-button-active"
             aria-label="Back to tracks"
           >
             ←
           </Link>
-          <div className="mx-3 h-2 flex-1 overflow-hidden rounded-full bg-foreground/10">
-            <div
-              className="h-full rounded-full bg-lime transition-all duration-500"
-              style={{ width: `${((i + (result ? 1 : 0)) / track.scenarios.length) * 100}%` }}
-            />
+          <div className="mx-3 flex flex-1 items-center justify-center gap-1.5">
+            {track.scenarios.map((s, idx) => {
+              const state = idx < i ? "done" : idx === i ? "current" : "todo";
+              return (
+                <div
+                  key={s.id}
+                  className={`size-2 rounded-full ${
+                    state === "done"
+                      ? "bg-lime"
+                      : state === "current"
+                        ? "bg-primary"
+                        : "bg-foreground/15"
+                  }`}
+                />
+              );
+            })}
           </div>
           <BrokeMeter value={mood} compact />
         </header>
@@ -145,7 +156,7 @@ function Lesson() {
           </span>
         </div>
 
-        <div className="mt-4 rounded-3xl glass p-4">
+        <div className="depth-elevated mt-4 rounded-3xl p-4">
           <p className="font-display text-[17px] font-semibold leading-snug">
             {scenario.prompt_text}
           </p>
@@ -169,18 +180,18 @@ function Lesson() {
                   key={o.id}
                   disabled={reveal}
                   onClick={() => setChoice(o.id)}
-                  className={`animate-pop flex items-start gap-3 rounded-2xl p-3.5 text-left ring-1 transition-transform active:scale-[0.99] ${
+                  className={`animate-pop flex items-start gap-3 rounded-2xl p-3.5 text-left ring-1 transition-all active:scale-[0.99] ${
                     reveal && isRight
-                      ? "bg-lime/15 ring-lime"
+                      ? "bg-lime/15 ring-lime depth-card"
                       : reveal && picked
-                        ? "bg-magenta/15 ring-magenta"
+                        ? "bg-magenta/15 ring-magenta depth-card"
                         : picked
-                          ? "bg-primary/15 ring-primary"
-                          : "glass ring-border"
+                          ? "bg-primary/15 ring-primary depth-card"
+                          : "glass ring-border hover:-translate-y-0.5"
                   }`}
                   style={{ animationDelay: `${n * 45}ms` }}
                 >
-                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-foreground/5 font-display text-sm font-semibold text-muted-foreground">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-foreground/5 font-display text-sm font-semibold text-muted-foreground shadow-sm">
                     {o.id.toUpperCase()}
                   </span>
                   <span className="text-sm leading-snug text-foreground/85">{o.text}</span>
@@ -197,7 +208,7 @@ function Lesson() {
             <button
               onClick={submit}
               disabled={!canSubmit}
-              className="w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground disabled:opacity-40"
+              className="w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground depth-button transition-all active:scale-[0.98] active:depth-button-active disabled:opacity-40 disabled:shadow-none"
             >
               Lock it in
             </button>
