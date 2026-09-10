@@ -3,6 +3,22 @@ import { useEffect, useState } from "react";
 import { TRACKS, TRACK_EMOJI, TRACK_LETTER } from "@/lib/content";
 import { AVATARS } from "@/lib/progress";
 import { useProfile } from "@/hooks/use-profile";
+import logo from "@/assets/logo.png";
+
+function BrandMark() {
+  return (
+    <div className="flex items-center gap-2">
+      <img
+        src={logo}
+        alt="TokeUp dollar mascot"
+        width={36}
+        height={36}
+        className="size-9 rounded-xl"
+      />
+      <span className="font-display text-lg font-semibold">TokeUp</span>
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
