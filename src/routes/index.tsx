@@ -216,20 +216,6 @@ function TokenExplainer() {
   );
 }
 
-function ImpactCard({ icon, heading, body, fill }: { icon: string; heading: string; body: string; fill: string }) {
-  return (
-    <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-3">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-lg" aria-hidden="true">{icon}</span>
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold">{heading}</p>
-        <p className="text-xs text-muted-foreground">{body}</p>
-      </div>
-      <div className="h-8 w-1.5 shrink-0 overflow-hidden rounded-full bg-foreground/10">
-        <div className={`h-full ${fill} animate-token-meter rounded-full bg-primary`} />
-      </div>
-    </div>
-  );
-}
 
 function TrackMap() {
   const { profile } = useProfile();
