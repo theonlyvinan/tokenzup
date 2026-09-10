@@ -348,12 +348,6 @@ function TrackMap() {
         <header className="flex items-center justify-between">
           <BrandMark />
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 rounded-full glass px-3 py-1.5">
-              <span className="text-base leading-none">🔥</span>
-              <span className="text-sm font-semibold text-primary">
-                {profile.streak}
-              </span>
-            </div>
             <div className="grid size-9 place-items-center rounded-full bg-cyan/20 text-lg ring-1 ring-cyan/30 shadow-sm">
               {profile.avatar}
             </div>
