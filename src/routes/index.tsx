@@ -10,12 +10,12 @@ function BrandMark() {
     <div className="flex items-center gap-2">
       <img
         src={logo}
-        alt="TokeUp dollar mascot"
+        alt="TokenUp dollar mascot"
         width={36}
         height={36}
         className="size-9 rounded-xl"
       />
-      <span className="font-display text-lg font-semibold">TokeUp</span>
+      <span className="font-display text-lg font-semibold">TokenUp</span>
     </div>
   );
 }
@@ -23,7 +23,7 @@ function BrandMark() {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TokeUp — Learn how AI actually works" },
+      { title: "TokenUp — Learn how AI actually works" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       {
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
         content:
           "A fast, funny game that teaches teens token literacy: what tokens are, how to write better prompts, and which AI tool fits the job.",
       },
-      { property: "og:title", content: "TokeUp — Learn how AI actually works" },
+      { property: "og:title", content: "TokenUp — Learn how AI actually works" },
       {
         property: "og:description",
         content:

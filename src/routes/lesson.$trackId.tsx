@@ -15,7 +15,7 @@ import { Confetti } from "@/components/Confetti";
 export const Route = createFileRoute("/lesson/$trackId")({
   head: () => ({
     meta: [
-      { title: "Lesson — TokeUp" },
+      { title: "Lesson — TokenUp" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       {
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/lesson/$trackId")({
         content:
           "Answer the scenario, take the roast or the hype, then get the plain-English explanation.",
       },
-      { property: "og:title", content: "Lesson — TokeUp" },
+      { property: "og:title", content: "Lesson — TokenUp" },
       {
         property: "og:description",
         content: "Scenario, answer, roast or hype, then the tea.",
