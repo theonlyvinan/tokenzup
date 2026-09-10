@@ -195,9 +195,16 @@ function Calculator() {
           <p className="mt-1 font-display text-4xl font-bold text-primary">
             {cost < 10 ? cost.toFixed(2) : Math.round(cost)} credits
           </p>
+          <p className="mt-1 text-xs font-semibold">{model.name}</p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-            {inputTokens} in × {model.inputPer1k}¢ + {outputTokens} out ×{" "}
-            {model.outputPer1k}¢ (per 1K tokens)
+            ({inputTokens} ÷ 1000) × {model.inputPer1k} + ({outputTokens} ÷ 1000)
+            × {model.outputPer1k}
+          </p>
+          <p className="mt-3 rounded-xl bg-background/70 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground ring-1 ring-border">
+            These are made-up practice prices, not real prices from any AI
+            company. The math is real — cost = (input tokens × input rate) +
+            (output tokens × output rate) — so the comparison between tiers
+            behaves like the real thing.
           </p>
         </div>
 
