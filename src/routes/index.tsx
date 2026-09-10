@@ -184,10 +184,22 @@ function TokenExplainer() {
         </div>
       </div>
 
-      <div className="mt-5 space-y-2">
-        <ImpactCard icon="⚡" heading="Runs faster" body="Short, clear prompts need less processing." fill="w-1/3" />
-        <ImpactCard icon="◉" heading="Costs less" body="AI apps charge by token count." fill="w-1/2" />
-        <ImpactCard icon="🧠" heading="Remembers more" body="A model can only hold so many tokens at once." fill="w-2/3" />
+      <div className="mt-5 rounded-2xl border border-border bg-card p-4">
+        <div className="flex items-start gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-xl" aria-hidden="true">◉</span>
+          <div>
+            <p className="text-sm font-semibold">Tokens = money</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              Most AI apps charge by the number of tokens you send and receive. A long, messy prompt burns through tokens fast. A short, clear one costs less and still gets what you want.
+            </p>
+          </div>
+        </div>
+        <div className="mt-3 flex items-center gap-2">
+          <span className="text-xs font-semibold text-muted-foreground">Token cost</span>
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-foreground/10">
+            <div className="h-full w-1/2 animate-token-meter rounded-full bg-primary" />
+          </div>
+        </div>
       </div>
       <p className="mt-4 text-center text-sm font-semibold text-foreground/80">
         Fewer, clearer tokens = a better answer.
