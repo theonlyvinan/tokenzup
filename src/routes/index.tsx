@@ -253,48 +253,48 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
           </span>
           <h1
             id="token-explainer-title"
-            className="mt-3 font-display text-2xl font-semibold leading-tight"
+            className="mt-3 font-display text-2xl font-semibold leading-tight lg:text-3xl"
           >
             Why tokens matter
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-sm text-muted-foreground lg:text-base">
             AI apps charge by the token — every token you send and every token
             you get back.
           </p>
 
-          <div className="mt-6 rounded-2xl border border-border bg-card p-5">
-            <p className="font-display text-lg font-semibold">
+          <div className="mt-6 flex-1 rounded-2xl border border-border bg-card p-5 lg:p-8">
+            <p className="font-display text-lg font-semibold lg:text-2xl">
               Tokens = money 💸
             </p>
 
-            <div className="mt-5 space-y-6">
+            <div className="mt-5 space-y-6 lg:mt-8 lg:space-y-8">
               <div>
-                <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center justify-between text-sm lg:text-base">
                   <span className="font-semibold">Long messy prompt</span>
                   <span className="text-muted-foreground">~500 tokens</span>
                 </div>
-                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10">
+                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10 lg:h-4">
                   <div className="animate-token-meter h-full w-full rounded-full bg-primary" />
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="mt-2 text-sm text-muted-foreground lg:text-base">
                   💰💰💰💰💰 gone. And the answer probably still mid.
                 </p>
               </div>
               <div>
-                <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center justify-between text-sm lg:text-base">
                   <span className="font-semibold">Short clear prompt</span>
                   <span className="text-muted-foreground">~50 tokens</span>
                 </div>
-                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10">
+                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10 lg:h-4">
                   <div className="animate-token-meter h-full w-[10%] rounded-full bg-lime" />
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="mt-2 text-sm text-muted-foreground lg:text-base">
                   💰 gone. Same answer, way cheaper.
                 </p>
               </div>
             </div>
 
-            <p className="mt-6 rounded-xl bg-foreground/5 px-3 py-2.5 text-center text-sm font-semibold">
+            <p className="mt-6 rounded-xl bg-foreground/5 px-3 py-2.5 text-center text-sm font-semibold lg:mt-8 lg:py-3 lg:text-base">
               Fewer, clearer tokens = better answers that cost less.
             </p>
           </div>
