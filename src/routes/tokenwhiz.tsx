@@ -58,13 +58,13 @@ function TokenWhiz() {
               alt="TokenzUp coin mascot"
               width={36}
               height={36}
-              className="size-9 rounded-full object-cover"
+              className="size-9 rounded-full object-cover shadow-sm"
             />
             <span className="font-display text-lg font-semibold">TokenzUp</span>
           </Link>
           <Link
             to="/"
-            className="rounded-full border border-border bg-card px-4 py-1.5 text-sm font-semibold"
+            className="depth-card rounded-full px-4 py-1.5 text-sm font-semibold transition-all active:scale-95 active:depth-button-active"
           >
             ← Back
           </Link>
@@ -87,7 +87,7 @@ function TokenWhiz() {
           {CREATORS.map((c) => (
             <div
               key={c.name}
-              className="flex items-center gap-4 rounded-3xl border border-border bg-card p-5 shadow-sm"
+              className="depth-elevated flex items-center gap-4 rounded-3xl p-5"
             >
               <img
                 src={c.avatar}
@@ -95,7 +95,7 @@ function TokenWhiz() {
                 width={88}
                 height={88}
                 loading="lazy"
-                className="size-22 shrink-0 rounded-full bg-primary/5 object-cover ring-2 ring-primary/20"
+                className="size-22 shrink-0 rounded-full bg-primary/5 object-cover ring-2 ring-primary/20 shadow-sm"
               />
               <div className="min-w-0">
                 <h2 className="font-display text-lg font-semibold">{c.name}</h2>
@@ -108,7 +108,7 @@ function TokenWhiz() {
             </div>
           ))}
 
-          <div className="rounded-3xl border border-dashed border-primary/40 bg-primary/5 p-5 text-center">
+          <div className="depth-card rounded-3xl border-dashed border-primary/40 bg-primary/5 p-5 text-center">
             <p className="font-display text-base font-semibold">
               TokenWhiz = the duo. TokenzUp = the app. 🪙
             </p>
