@@ -16,5 +16,5 @@
 - [x] Refine wrong-answer feedback with roasts
 - [x] Update Vinan avatar to red/white with $-sign eyes
 - [x] Refine app icon: thinner red circle, slimmer visible $ symbol
-- [ ] Add subtle shading/depth to page design
-- [ ] Change track progress bars from lines to dots
+- [x] Add subtle shading/depth to page design
+- [x] Change track progress bars from lines to dots
