@@ -78,6 +78,7 @@ function Lesson() {
 
   function submit() {
     if (result) return;
+    if (index === null) setIndex(startIndex);
     let correct = false;
     let rubric: RubricResult[] | undefined;
 
