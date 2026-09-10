@@ -180,6 +180,73 @@
   }
 }
 
+@keyframes tb-token-sentence {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  18%,
+  82% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes tb-token-piece {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.8);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.06);
+  }
+  75%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tb-token-cut {
+  0%,
+  100% {
+    transform: translateX(-8px) rotate(-8deg);
+  }
+  50% {
+    transform: translateX(8px) rotate(8deg);
+  }
+}
+
+@keyframes tb-token-count {
+  0%,
+  55% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tb-token-meter {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @utility animate-shake {
   animation: tb-shake 0.42s ease;
 }
@@ -204,13 +271,55 @@
   animation: tb-reaction-oops 1.65s ease-out both;
 }
 
+@utility animate-token-sentence {
+  animation: tb-token-sentence 3.2s ease both;
+}
+
+@utility animate-token-cut {
+  animation: tb-token-cut 0.8s ease-in-out infinite;
+}
+
+@utility animate-token-count {
+  animation: tb-token-count 1.5s ease both;
+}
+
+@utility animate-token-meter {
+  animation: tb-token-meter 1s 0.45s ease-out both;
+  transform-origin: left;
+}
+
+.token-piece {
+  animation: tb-token-piece 1.15s ease both;
+}
+
+.token-piece-2 {
+  animation-delay: 0.12s;
+}
+
+.token-piece-3 {
+  animation-delay: 0.24s;
+}
+
+.token-piece-4 {
+  animation-delay: 0.36s;
+}
+
+.token-piece-5 {
+  animation-delay: 0.48s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-shake,
   .animate-pop,
   .animate-sheet,
   .animate-confetti,
   .animate-reaction-good,
-  .animate-reaction-oops {
+  .animate-reaction-oops,
+  .animate-token-sentence,
+  .animate-token-cut,
+  .animate-token-count,
+  .animate-token-meter,
+  .token-piece {
     animation: none;
   }
 }
