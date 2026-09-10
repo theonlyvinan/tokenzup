@@ -372,8 +372,8 @@ function TrackMap() {
                 params={{ trackId: track.track_id }}
                 className="block rounded-3xl glass p-4 transition-transform active:scale-[0.98]"
               >
-                <div className="flex items-start gap-3">
-                  <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-muted text-primary ring-1 ring-border">
+                <div className="flex items-center gap-3">
+                  <div className="grid size-12 shrink-0 place-items-center self-center rounded-2xl bg-muted text-primary ring-1 ring-border">
                     <TrackIcon className="size-5" strokeWidth={1.8} aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
