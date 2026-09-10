@@ -7,7 +7,7 @@ import { useProfile } from "@/hooks/use-profile";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Token Broke — Learn how AI actually works" },
+      { title: "TokeUp — Learn how AI actually works" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       {
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
         content:
           "A fast, funny game that teaches teens token literacy: what tokens are, how to write better prompts, and which AI tool fits the job.",
       },
-      { property: "og:title", content: "Token Broke — Learn how AI actually works" },
+      { property: "og:title", content: "TokeUp — Learn how AI actually works" },
       {
         property: "og:description",
         content:
@@ -55,7 +55,7 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
           <div className="grid size-9 place-items-center rounded-xl bg-primary font-display text-lg font-bold text-primary-foreground">
             TB
           </div>
-          <span className="font-display text-lg font-semibold">Token Broke</span>
+          <span className="font-display text-lg font-semibold">TokeUp</span>
         </div>
 
         {step === 0 ? (
@@ -338,7 +338,7 @@ function TrackMap() {
             <div className="grid size-9 place-items-center rounded-xl bg-primary font-display text-lg font-bold text-primary-foreground">
               TB
             </div>
-            <span className="font-display text-lg font-semibold">Token Broke</span>
+            <span className="font-display text-lg font-semibold">TokeUp</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5 rounded-full glass px-3 py-1.5">

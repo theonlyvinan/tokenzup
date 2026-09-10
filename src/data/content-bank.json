@@ -1,5 +1,5 @@
 {
-  "_readme": "Full content bank for Token Broke. Each scenario has: id, track, difficulty (1-3), challenge_type, prompt_text (the scenario shown to the user), type-specific fields, roast_lines (shown on wrong answer, pick randomly to avoid repetition), hype_lines (shown on right answer, pick randomly), and explanation_text (the 'Here's the tea' payoff shown after EITHER outcome, phrased so it works standalone). No XP/points fields — this app has no score layer, just content + reactions.",
+  "_readme": "Full content bank for TokeUp. Each scenario has: id, track, difficulty (1-3), challenge_type, prompt_text (the scenario shown to the user), type-specific fields, roast_lines (shown on wrong answer, pick randomly to avoid repetition), hype_lines (shown on right answer, pick randomly), and explanation_text (the 'Here's the tea' payoff shown after EITHER outcome, phrased so it works standalone). No XP/points fields — this app has no score layer, just content + reactions.",
 
   "tracks": [
     {
