@@ -18,12 +18,12 @@ function BrandMark() {
     <div className="flex items-center gap-2">
       <img
         src={logoAsset.url}
-        alt="TokenUp coin mascot"
+        alt="TokenzUp coin mascot"
         width={36}
         height={36}
         className="size-9 rounded-full object-cover"
       />
-      <span className="font-display text-lg font-semibold">TokenUp</span>
+      <span className="font-display text-lg font-semibold">TokenzUp</span>
     </div>
   );
 }
@@ -31,7 +31,7 @@ function BrandMark() {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TokenUp — Learn how AI actually works" },
+      { title: "TokenzUp — Learn how AI actually works" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       {
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/")({
         content:
           "A fast, funny game that teaches teens token literacy: what tokens are, how to write better prompts, and which AI tool fits the job.",
       },
-      { property: "og:title", content: "TokenUp — Learn how AI actually works" },
+      { property: "og:title", content: "TokenzUp — Learn how AI actually works" },
       {
         property: "og:description",
         content:
@@ -449,7 +449,7 @@ function TrackMap() {
               🪙 Made by <span className="text-primary">TokenWhiz</span>
             </p>
             <p className="text-xs text-muted-foreground">
-              Meet the two creators behind TokenUp →
+              Meet the two creators behind TokenzUp →
             </p>
           </Link>
         </div>

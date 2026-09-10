@@ -5,7 +5,7 @@ import { estimateTokens } from "@/lib/score-prompt";
 export const Route = createFileRoute("/calculator")({
   head: () => ({
     meta: [
-      { title: "Token Cost Calculator — TokenUp" },
+      { title: "Token Cost Calculator — TokenzUp" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       {
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/calculator")({
         content:
           "Type a prompt, pick a model tier, and see what it costs in token-credits — input tokens plus output tokens.",
       },
-      { property: "og:title", content: "Token Cost Calculator — TokenUp" },
+      { property: "og:title", content: "Token Cost Calculator — TokenzUp" },
       {
         property: "og:description",
         content:

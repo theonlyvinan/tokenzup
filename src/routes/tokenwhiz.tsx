@@ -6,19 +6,19 @@ import srinivasAvatar from "@/assets/tokenwhiz-srinivas.png.asset.json";
 export const Route = createFileRoute("/tokenwhiz")({
   head: () => ({
     meta: [
-      { title: "TokenWhiz — Meet the creators of TokenUp" },
+      { title: "TokenWhiz — Meet the creators of TokenzUp" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       {
         name: "description",
         content:
-          "TokenWhiz is the team behind TokenUp. Meet Vinan Adhikesavan and Srinivas KV, the high school creators teaching teens how AI actually works.",
+          "TokenWhiz is the team behind TokenzUp. Meet Vinan Adhikesavan and Srinivas KV, the high school creators teaching teens how AI actually works.",
       },
-      { property: "og:title", content: "TokenWhiz — Meet the creators of TokenUp" },
+      { property: "og:title", content: "TokenWhiz — Meet the creators of TokenzUp" },
       {
         property: "og:description",
         content:
-          "Meet Vinan Adhikesavan and Srinivas KV, the creators of TokenUp.",
+          "Meet Vinan Adhikesavan and Srinivas KV, the creators of TokenzUp.",
       },
     ],
   }),
@@ -55,12 +55,12 @@ function TokenWhiz() {
           <Link to="/" className="flex items-center gap-2">
             <img
               src={logoAsset.url}
-              alt="TokenUp coin mascot"
+              alt="TokenzUp coin mascot"
               width={36}
               height={36}
               className="size-9 rounded-full object-cover"
             />
-            <span className="font-display text-lg font-semibold">TokenUp</span>
+            <span className="font-display text-lg font-semibold">TokenzUp</span>
           </Link>
           <Link
             to="/"
@@ -79,7 +79,7 @@ function TokenWhiz() {
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Two high schoolers who got tired of watching friends burn tokens on
-            mid prompts. So they built TokenUp.
+            mid prompts. So they built TokenzUp.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ function TokenWhiz() {
             >
               <img
                 src={c.avatar}
-                alt={`Goofy TokenUp coin avatar for ${c.name}`}
+                alt={`Goofy TokenzUp coin avatar for ${c.name}`}
                 width={88}
                 height={88}
                 loading="lazy"
@@ -110,7 +110,7 @@ function TokenWhiz() {
 
           <div className="rounded-3xl border border-dashed border-primary/40 bg-primary/5 p-5 text-center">
             <p className="font-display text-base font-semibold">
-              TokenWhiz = the duo. TokenUp = the app. 🪙
+              TokenWhiz = the duo. TokenzUp = the app. 🪙
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
               Now go save some tokens.
