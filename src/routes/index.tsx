@@ -91,13 +91,7 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
           </div>
         ) : (
           <div className="mt-8 flex flex-1 flex-col">
-            <TokenExplainer />
-            <button
-              onClick={() => onPick(avatar)}
-              className="mt-6 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
-            >
-              Let's go
-            </button>
+            <TokenExplainer onDone={() => onPick(avatar)} />
           </div>
         )}
       </div>
