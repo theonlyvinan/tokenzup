@@ -124,7 +124,7 @@ function Lesson() {
         <header className="flex items-center justify-between">
           <Link
             to="/"
-            className="grid size-9 place-items-center rounded-full glass text-lg transition-all active:scale-95 active:depth-button-active"
+            className="grid size-9 shrink-0 place-items-center rounded-full glass text-lg transition-all active:scale-95 active:depth-button-active"
             aria-label="Back to tracks"
           >
             ←
