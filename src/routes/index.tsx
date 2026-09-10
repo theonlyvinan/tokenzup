@@ -107,8 +107,12 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
 
 const TOKEN_DEMOS = [
   {
-    sentence: "Make me a study plan",
-    tokens: ["Make", " me", " a", " study", " plan"],
+    sentence: "Write my excuse for missing gym class",
+    tokens: ["Write", " my", " excuse", " for", " missing", " gym", " class"],
+  },
+  {
+    sentence: "Roast my little brother's haircut",
+    tokens: ["Roast", " my", " little", " brother", "'s", " hair", "cut"],
   },
   {
     sentence: "Unbelievable!",
