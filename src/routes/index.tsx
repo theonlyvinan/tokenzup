@@ -4,7 +4,7 @@ import { Coins, MessageSquareText, Shapes, ShieldCheck } from "lucide-react";
 import { TRACKS, TRACK_LETTER } from "@/lib/content";
 import { AVATARS } from "@/lib/progress";
 import { useProfile } from "@/hooks/use-profile";
-import logoAsset from "@/assets/tokenup-mascot-cartoon.png.asset.json";
+import logoAsset from "@/assets/tokenup-mascot-white-face.png.asset.json";
 
 const TRACK_ICONS = {
   token_basics: Coins,
@@ -411,7 +411,7 @@ function TrackMap() {
                       <div
                         key={s.id}
                         className={`h-2 flex-1 rounded-full ${
-                          cleared ? "bg-primary" : "bg-primary/15"
+                          cleared ? "bg-muted-foreground/45" : "bg-primary/15"
                         }`}
                       />
                     );
