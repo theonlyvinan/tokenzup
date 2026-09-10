@@ -10,7 +10,7 @@ function BrandMark() {
     <div className="flex items-center gap-2">
       <img
         src={logo}
-        alt="TokenUp dollar mascot"
+        alt="TokenUp coin mascot"
         width={36}
         height={36}
         className="size-9 rounded-xl"
