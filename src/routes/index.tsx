@@ -176,9 +176,6 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                 key={d.term}
                 className="rounded-2xl border border-border bg-card p-4"
               >
-                <p className="font-display text-lg font-semibold">
-                  {d.term}
-                </p>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
                   {d.tag}
                 </p>
