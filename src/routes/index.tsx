@@ -67,12 +67,7 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
     <div className="relative min-h-screen">
       <Glow />
       <div className="relative mx-auto flex min-h-screen w-full max-w-[440px] flex-col px-4 py-8">
-        <div className="flex items-center gap-2">
-          <div className="grid size-9 place-items-center rounded-xl bg-primary font-display text-lg font-bold text-primary-foreground">
-            TB
-          </div>
-          <span className="font-display text-lg font-semibold">TokeUp</span>
-        </div>
+        <BrandMark />
 
         {step === 0 ? (
           <div className="mt-10 flex flex-1 flex-col">
@@ -350,12 +345,7 @@ function TrackMap() {
       <Glow />
       <div className="relative mx-auto w-full max-w-[440px] px-4 py-5">
         <header className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="grid size-9 place-items-center rounded-xl bg-primary font-display text-lg font-bold text-primary-foreground">
-              TB
-            </div>
-            <span className="font-display text-lg font-semibold">TokeUp</span>
-          </div>
+          <BrandMark />
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5 rounded-full glass px-3 py-1.5">
               <span className="text-base leading-none">🔥</span>
