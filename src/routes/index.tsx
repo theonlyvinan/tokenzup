@@ -376,8 +376,8 @@ function TrackMap() {
             ).length;
             const pct = Math.round((done / track.scenarios.length) * 100);
             return (
+              <div key={track.track_id}>
               <Link
-                key={track.track_id}
                 to="/lesson/$trackId"
                 params={{ trackId: track.track_id }}
                 className="block rounded-3xl glass p-4 transition-transform active:scale-[0.98]"
