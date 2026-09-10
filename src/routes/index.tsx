@@ -1,19 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { TRACKS, TRACK_EMOJI, TRACK_LETTER } from "@/lib/content";
+import { Coins, MessageSquareText, Shapes, ShieldCheck } from "lucide-react";
+import { TRACKS, TRACK_LETTER } from "@/lib/content";
 import { AVATARS } from "@/lib/progress";
 import { useProfile } from "@/hooks/use-profile";
-import logo from "@/assets/logo.png";
+import logoAsset from "@/assets/tokenup-coin.png.asset.json";
+
+const TRACK_ICONS = {
+  token_basics: Coins,
+  prompt_engineering: MessageSquareText,
+  model_selection: Shapes,
+  ai_literacy_safety: ShieldCheck,
+} as const;
 
 function BrandMark() {
   return (
     <div className="flex items-center gap-2">
       <img
-        src={logo}
+        src={logoAsset.url}
         alt="TokenUp coin mascot"
         width={36}
         height={36}
-        className="size-9 rounded-xl"
+        className="size-9 rounded-full object-cover"
       />
       <span className="font-display text-lg font-semibold">TokenUp</span>
     </div>
@@ -95,7 +103,7 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
             <button
               disabled={!avatar}
               onClick={() => setStep(1)}
-              className="mt-auto mb-4 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground disabled:opacity-40"
+              className="mt-auto mb-12 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground disabled:opacity-40"
             >
               That's me
             </button>
@@ -241,7 +249,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
 
           <button
             onClick={() => setPage(1)}
-            className="mt-auto mb-4 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+            className="mt-auto mb-12 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
           >
             Why tokens matter →
           </button>
@@ -299,7 +307,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
             </p>
           </div>
 
-          <div className="mt-auto mb-4 flex gap-2">
+           <div className="mt-auto mb-12 flex gap-2">
             <button
               onClick={() => setPage(0)}
               className="rounded-2xl border border-border bg-card px-5 py-4 font-display text-base font-semibold"
@@ -352,6 +360,7 @@ function TrackMap() {
 
         <div className="mt-5 space-y-4 pb-10">
           {TRACKS.map((track) => {
+             const TrackIcon = TRACK_ICONS[track.track_id as keyof typeof TRACK_ICONS] ?? Coins;
             const done = track.scenarios.filter((s) =>
               profile.completed.includes(s.id),
             ).length;
@@ -364,8 +373,8 @@ function TrackMap() {
                 className="block rounded-3xl glass p-4 transition-transform active:scale-[0.98]"
               >
                 <div className="flex items-start gap-3">
-                  <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-foreground/5 text-2xl ring-1 ring-border">
-                    {TRACK_EMOJI[track.track_id]}
+                  <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-muted text-primary ring-1 ring-border">
+                    <TrackIcon className="size-5" strokeWidth={1.8} aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
