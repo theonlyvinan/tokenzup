@@ -241,7 +241,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
 
           <button
             onClick={() => setPage(1)}
-            className="mt-auto w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+            className="mt-auto w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground lg:py-5"
           >
             Why tokens matter →
           </button>
