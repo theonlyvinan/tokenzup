@@ -4,7 +4,7 @@ import { Coins, MessageSquareText, Shapes, ShieldCheck } from "lucide-react";
 import { TRACKS, TRACK_LETTER } from "@/lib/content";
 import { AVATARS } from "@/lib/progress";
 import { useProfile } from "@/hooks/use-profile";
-import logoAsset from "@/assets/tokenup-coin.png.asset.json";
+import logoAsset from "@/assets/tokenup-mascot-cartoon.png.asset.json";
 
 const TRACK_ICONS = {
   token_basics: Coins,
@@ -120,16 +120,26 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
 
 const TOKEN_DEMOS = [
   {
-    sentence: "Write my excuse for missing gym class",
-    tokens: ["Write", " my", " excuse", " for", " missing", " gym", " class"],
+    sentence: "That prompt was mid, no cap.",
+    tokens: ["That", " prompt", " was", " mid", ",", " no", " cap", "."],
   },
   {
-    sentence: "Roast my little brother's haircut",
-    tokens: ["Roast", " my", " little", " brother", "'s", " hair", "cut"],
-  },
-  {
-    sentence: "Unbelievable!",
-    tokens: ["Un", "believ", "able", "!"],
+    sentence: "According to my calculations, that was catastrophically incorrect. Bazinga.",
+    tokens: [
+      "According",
+      " to",
+      " my",
+      " calculations",
+      ",",
+      " that",
+      " was",
+      " catastrophic",
+      "ally",
+      " incorrect",
+      ".",
+      " Bazinga",
+      ".",
+    ],
   },
 ];
 
@@ -401,7 +411,7 @@ function TrackMap() {
                       <div
                         key={s.id}
                         className={`h-2 flex-1 rounded-full ${
-                          cleared ? "bg-lime" : "bg-foreground/10"
+                          cleared ? "bg-primary" : "bg-primary/15"
                         }`}
                       />
                     );
