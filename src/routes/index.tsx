@@ -120,6 +120,21 @@ const TOKEN_DEMOS = [
   },
 ];
 
+const DEFS = [
+  {
+    emoji: "💬",
+    term: "Prompt",
+    tag: "what you type",
+    def: "The message you send the AI to tell it what you want.",
+  },
+  {
+    emoji: "🧩",
+    term: "Token",
+    tag: "what the AI reads",
+    def: "A small chunk of your prompt — sometimes a word, sometimes just part of one.",
+  },
+];
+
 function TokenExplainer() {
   const [demo, setDemo] = useState(0);
 
@@ -140,81 +155,105 @@ function TokenExplainer() {
       </span>
       <h1
         id="token-explainer-title"
-        className="mt-4 font-display text-3xl font-semibold leading-tight"
+        className="mt-3 font-display text-2xl font-semibold leading-tight"
       >
-        What are prompts and tokens?
+        Prompts & tokens
       </h1>
 
-      <div className="mt-4 rounded-2xl border border-border bg-card p-4">
-        <p className="text-sm leading-relaxed text-foreground/90">
-          A <strong>prompt</strong> is what you type to tell the AI what you want. A <strong>token</strong> is the small chunk the AI actually reads — sometimes a word, sometimes just part of one.
-        </p>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        {DEFS.map((d) => (
+          <div key={d.term} className="rounded-2xl border border-border bg-card p-3">
+            <span className="grid size-8 place-items-center rounded-full bg-foreground/5 text-base" aria-hidden="true">
+              {d.emoji}
+            </span>
+            <p className="mt-2 font-display text-base font-semibold">{d.term}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">{d.tag}</p>
+            <p className="mt-1 text-xs leading-snug text-muted-foreground">{d.def}</p>
+          </div>
+        ))}
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-        <div className="border-b border-border bg-muted/60 px-4 py-3">
+      {/* The token-breaking animation lives entirely inside this card. */}
+      <div className="mt-3 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="border-b border-border bg-muted/60 px-4 py-2.5">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Your prompt
           </p>
-          <p key={`sentence-${demo}`} className="mt-1 animate-token-sentence font-display text-lg font-semibold">
+          <p key={`sentence-${demo}`} className="mt-0.5 animate-token-sentence font-display text-base font-semibold">
             “{current?.sentence}”
           </p>
         </div>
 
-        <div className="relative px-4 py-5">
+        <div className="relative px-4 py-4">
           <div className="mx-auto flex w-fit flex-col items-center text-primary" aria-hidden="true">
-            <span className="animate-token-cut text-xl">✂</span>
-            <span className="h-4 w-px bg-primary/30" />
+            <span className="animate-token-cut text-lg">✂</span>
+            <span className="h-3 w-px bg-primary/30" />
           </div>
-          <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            AI splits it into tokens
-          </p>
-          <div key={`tokens-${demo}`} className="flex min-h-12 flex-wrap justify-center gap-2">
+          <div key={`tokens-${demo}`} className="flex min-h-11 flex-wrap justify-center gap-1.5">
             {current?.tokens.map((token, index) => (
               <span
                 key={`${token}-${index}`}
-                className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 font-mono text-sm font-bold text-primary`}
+                className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary`}
               >
                 {token.replace(/^ /, "·")}
               </span>
             ))}
           </div>
-          <div key={`count-${demo}`} className="mt-4 flex items-center justify-center gap-2 animate-token-count">
-            <span className="grid size-7 place-items-center rounded-full bg-primary font-display text-sm font-bold text-primary-foreground">
+          <div key={`count-${demo}`} className="mt-3 flex items-center justify-center gap-2 animate-token-count">
+            <span className="grid size-6 place-items-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground">
               {current?.tokens.length}
             </span>
-            <span className="text-sm font-semibold">tokens</span>
+            <span className="text-xs font-semibold">tokens</span>
           </div>
+        </div>
+
+        <div className="flex justify-center gap-1.5 border-t border-border py-2.5" aria-hidden="true">
+          {TOKEN_DEMOS.map((item, index) => (
+            <span
+              key={item.sentence}
+              className={`h-1.5 rounded-full transition-all duration-300 ${index === demo ? "w-6 bg-primary" : "w-1.5 bg-foreground/15"}`}
+            />
+          ))}
         </div>
       </div>
 
-      <div className="mt-5 rounded-2xl border border-border bg-card p-4">
-        <div className="flex items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-xl" aria-hidden="true">◉</span>
+      {/* Token cost diagram */}
+      <div className="mt-3 rounded-2xl border border-border bg-card p-4">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Why tokens matter
+        </p>
+        <p className="mt-0.5 font-display text-base font-semibold">Tokens = money 💸</p>
+
+        <div className="mt-3 space-y-3">
           <div>
-            <p className="text-sm font-semibold">Tokens = money</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              Most AI apps charge by the number of tokens you send and receive. A long, messy prompt burns through tokens fast. A short, clear one costs less and still gets what you want.
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold">Long messy prompt</span>
+              <span className="text-muted-foreground">~500 tokens</span>
+            </div>
+            <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-foreground/10">
+              <div className="h-full w-full rounded-full bg-primary" />
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              💰💰💰💰💰 gone. And the answer probably still mid.
+            </p>
+          </div>
+          <div>
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold">Short clear prompt</span>
+              <span className="text-muted-foreground">~50 tokens</span>
+            </div>
+            <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-foreground/10">
+              <div className="h-full w-[10%] rounded-full bg-lime" />
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              💰 gone. Same answer, way cheaper.
             </p>
           </div>
         </div>
-        <div className="mt-3 flex items-center gap-2">
-          <span className="text-xs font-semibold text-muted-foreground">Token cost</span>
-          <div className="h-2 flex-1 overflow-hidden rounded-full bg-foreground/10">
-            <div className="h-full w-1/2 animate-token-meter rounded-full bg-primary" />
-          </div>
-        </div>
-      </div>
-      <p className="mt-4 text-center text-sm font-semibold text-foreground/80">
-        Fewer, clearer tokens = a better answer.
-      </p>
-      <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
-        {TOKEN_DEMOS.map((item, index) => (
-          <span
-            key={item.sentence}
-            className={`h-1.5 rounded-full transition-all duration-300 ${index === demo ? "w-6 bg-primary" : "w-1.5 bg-foreground/15"}`}
-          />
-        ))}
+
+        <p className="mt-3 text-center text-xs font-semibold text-foreground/80">
+          Fewer, clearer tokens = better answers that cost less.
+        </p>
       </div>
     </section>
   );
