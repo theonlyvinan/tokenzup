@@ -4,7 +4,7 @@ import { Coins, MessageSquareText, Shapes, ShieldCheck } from "lucide-react";
 import { TRACKS, TRACK_LETTER } from "@/lib/content";
 import { AVATARS } from "@/lib/progress";
 import { useProfile } from "@/hooks/use-profile";
-import logoAsset from "@/assets/tokenup-mascot-white-face.png.asset.json";
+import logoAsset from "@/assets/tokenup-mascot-dollar.png.asset.json";
 
 const TRACK_ICONS = {
   token_basics: Coins,
