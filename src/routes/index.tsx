@@ -161,19 +161,19 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
             15-second explainer · 1 of 2
           </span>
 
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-5 grid grid-cols-2 gap-3 lg:gap-5">
             {DEFS.map((d) => (
               <div
                 key={d.term}
-                className="rounded-2xl border border-border bg-card p-4"
+                className="rounded-2xl border border-border bg-card p-4 lg:p-6"
               >
-                <p className="font-display text-lg font-semibold">
+                <p className="font-display text-lg font-semibold lg:text-2xl">
                   {d.term}
                 </p>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-primary lg:text-xs">
                   {d.tag}
                 </p>
-                <p className="mt-1.5 text-sm leading-snug text-muted-foreground">
+                <p className="mt-1.5 text-sm leading-snug text-muted-foreground lg:text-base">
                   {d.def}
                 </p>
               </div>
