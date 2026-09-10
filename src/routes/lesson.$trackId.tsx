@@ -93,7 +93,8 @@ function Lesson() {
     const lines = correct ? scenario.hype_lines : scenario.roast_lines;
     setResult({ correct, line: pickLine(lines, scenario.id), rubric });
     setMood((m) => Math.max(0, Math.min(100, m + (correct ? 14 : -16))));
-    if (correct) markComplete(scenario.id);
+    // Progress tracks scenarios the player has worked through, right or wrong.
+    markComplete(scenario.id);
   }
 
   function next() {
@@ -123,12 +124,12 @@ function Lesson() {
         <header className="flex items-center justify-between">
           <Link
             to="/"
-            className="grid size-9 place-items-center rounded-full glass text-lg transition-all active:scale-95 active:depth-button-active"
+            className="grid size-9 shrink-0 place-items-center rounded-full glass text-lg transition-all active:scale-95 active:depth-button-active"
             aria-label="Back to tracks"
           >
             ←
           </Link>
-          <div className="mx-3 flex flex-1 items-center justify-center gap-1.5">
+          <div className="mx-2 flex min-w-0 flex-1 flex-wrap items-center justify-center gap-1.5">
             {track.scenarios.map((s, idx) => {
               const state = idx < i ? "done" : idx === i ? "current" : "todo";
               return (
