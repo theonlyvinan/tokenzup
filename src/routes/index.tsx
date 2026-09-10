@@ -411,7 +411,7 @@ function TrackMap() {
                       <div
                         key={s.id}
                         className={`h-2 flex-1 rounded-full ${
-                          cleared ? "bg-muted-foreground/45" : "bg-primary/15"
+                          cleared ? "bg-primary/15" : "bg-muted-foreground/25"
                         }`}
                       />
                     );
