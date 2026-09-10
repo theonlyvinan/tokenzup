@@ -31,19 +31,19 @@
 
 :root {
   --radius: 0.875rem;
-  --background: oklch(0.19 0.08 268);
-  --foreground: oklch(0.98 0.005 260);
-  --ink2: oklch(0.26 0.1 268);
-  --ink3: oklch(0.34 0.12 268);
-  --card: oklch(0.26 0.1 268);
-  --primary: oklch(0.86 0.17 90);
-  --primary-foreground: oklch(0.19 0.08 268);
-  --cyan: oklch(0.85 0.14 210);
-  --magenta: oklch(0.72 0.2 350);
-  --lime: oklch(0.86 0.2 130);
-  --muted: oklch(0.3 0.09 268);
-  --muted-foreground: oklch(0.75 0.03 265);
-  --border: oklch(1 0 0 / 14%);
+  --background: oklch(0.985 0.002 90);
+  --foreground: oklch(0.18 0.005 90);
+  --ink2: oklch(0.95 0.003 90);
+  --ink3: oklch(0.9 0.004 90);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.56 0.23 27);
+  --primary-foreground: oklch(0.99 0.002 90);
+  --cyan: oklch(0.56 0.23 27);
+  --magenta: oklch(0.56 0.23 27);
+  --lime: oklch(0.22 0.006 90);
+  --muted: oklch(0.955 0.003 90);
+  --muted-foreground: oklch(0.45 0.005 90);
+  --border: oklch(0 0 0 / 12%);
 }
 
 @layer base {
