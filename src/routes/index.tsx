@@ -259,7 +259,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
 
           <button
             onClick={() => setPage(1)}
-            className="mt-auto mb-12 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+            className="mt-auto mb-12 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground depth-button transition-all active:scale-[0.98] active:depth-button-active"
           >
             Why tokens matter →
           </button>
@@ -280,7 +280,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
             you get back.
           </p>
 
-          <div className="mt-6 rounded-2xl border border-border bg-card p-5">
+          <div className="depth-elevated mt-6 rounded-2xl p-5">
             <p className="font-display text-lg font-semibold">
               Tokens = money 💸
             </p>
@@ -291,7 +291,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                   <span className="font-semibold">Long messy prompt</span>
                   <span className="text-muted-foreground">~500 tokens</span>
                 </div>
-                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10">
+                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10 shadow-inner">
                   <div className="animate-token-meter h-full w-full rounded-full bg-primary" />
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
@@ -303,7 +303,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                   <span className="font-semibold">Short clear prompt</span>
                   <span className="text-muted-foreground">~50 tokens</span>
                 </div>
-                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10">
+                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10 shadow-inner">
                   <div className="animate-token-meter h-full w-[10%] rounded-full bg-lime" />
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
@@ -312,7 +312,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
               </div>
             </div>
 
-            <p className="mt-6 rounded-xl bg-foreground/5 px-3 py-2.5 text-center text-sm font-semibold">
+            <p className="mt-6 rounded-xl bg-foreground/5 px-3 py-2.5 text-center text-sm font-semibold ring-1 ring-border">
               Fewer, clearer tokens = better answers that cost less.
             </p>
           </div>
@@ -320,13 +320,13 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
            <div className="mt-auto mb-12 flex gap-2">
             <button
               onClick={() => setPage(0)}
-              className="rounded-2xl border border-border bg-card px-5 py-4 font-display text-base font-semibold"
+              className="depth-card rounded-2xl px-5 py-4 font-display text-base font-semibold transition-all active:scale-[0.98] active:depth-button-active"
             >
               ←
             </button>
             <button
               onClick={onDone}
-              className="flex-1 rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+              className="flex-1 rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground depth-button transition-all active:scale-[0.98] active:depth-button-active"
             >
               Let's go
             </button>
