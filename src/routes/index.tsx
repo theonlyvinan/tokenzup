@@ -66,7 +66,7 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
   return (
     <div className="relative min-h-screen">
       <Glow />
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[440px] flex-col px-4 py-8">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[440px] flex-col px-4 py-8 lg:max-w-4xl lg:px-8">
         <BrandMark />
 
         {step === 0 ? (
