@@ -167,7 +167,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
             id="token-explainer-title"
             className="mt-3 font-display text-2xl font-semibold leading-tight"
           >
-            Prompts & tokens
+            What AI actually reads
           </h1>
 
           <div className="mt-5 grid grid-cols-2 gap-3">
@@ -176,6 +176,9 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                 key={d.term}
                 className="rounded-2xl border border-border bg-card p-4"
               >
+                <p className="font-display text-lg font-semibold">
+                  {d.term}
+                </p>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
                   {d.tag}
                 </p>
