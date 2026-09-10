@@ -354,7 +354,7 @@ function TrackMap() {
                 {profile.streak}
               </span>
             </div>
-            <div className="grid size-9 place-items-center rounded-full bg-cyan/20 text-lg ring-1 ring-cyan/30">
+            <div className="grid size-9 place-items-center rounded-full bg-cyan/20 text-lg ring-1 ring-cyan/30 shadow-sm">
               {profile.avatar}
             </div>
           </div>
@@ -380,15 +380,15 @@ function TrackMap() {
               <Link
                 to="/lesson/$trackId"
                 params={{ trackId: track.track_id }}
-                className="block rounded-3xl glass p-4 transition-transform active:scale-[0.98]"
+                className="block rounded-3xl glass p-4 transition-all hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 <div className="flex items-center gap-3">
-                  <div className="grid size-12 shrink-0 place-items-center self-center rounded-2xl bg-muted text-primary ring-1 ring-border">
+                  <div className="grid size-12 shrink-0 place-items-center self-center rounded-2xl bg-muted text-primary ring-1 ring-border shadow-sm">
                     <TrackIcon className="size-5" strokeWidth={1.8} aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-foreground/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      <span className="rounded-full bg-foreground/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground ring-1 ring-border">
                         Track {TRACK_LETTER[track.track_id]}
                       </span>
                       <span className="text-xs text-muted-foreground">
@@ -404,14 +404,14 @@ function TrackMap() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center gap-1.5">
+                <div className="mt-3 flex items-center justify-center gap-2">
                   {track.scenarios.map((s) => {
                     const cleared = profile.completed.includes(s.id);
                     return (
                       <div
                         key={s.id}
-                        className={`h-2 flex-1 rounded-full ${
-                          cleared ? "bg-primary/15" : "bg-muted-foreground/25"
+                        className={`size-2 rounded-full ${
+                          cleared ? "bg-primary/40" : "bg-muted-foreground/25"
                         }`}
                       />
                     );
@@ -424,7 +424,7 @@ function TrackMap() {
               {track.track_id === "token_basics" && (
                 <Link
                   to="/calculator"
-                  className="mt-3 flex items-center justify-between rounded-2xl border border-dashed border-primary/40 bg-primary/5 px-4 py-3 transition-transform active:scale-[0.98]"
+                  className="depth-card mt-3 flex items-center justify-between rounded-2xl border-dashed border-primary/40 bg-primary/5 px-4 py-3 transition-all active:scale-[0.98]"
                 >
                   <div>
                     <p className="font-display text-sm font-semibold">
@@ -443,7 +443,7 @@ function TrackMap() {
 
           <Link
             to="/tokenwhiz"
-            className="block rounded-2xl border border-border bg-card px-4 py-3 text-center transition-transform active:scale-[0.98]"
+            className="depth-card block rounded-2xl px-4 py-3 text-center transition-all active:scale-[0.98]"
           >
             <p className="font-display text-sm font-semibold">
               🪙 Made by <span className="text-primary">TokenWhiz</span>
