@@ -93,7 +93,8 @@ function Lesson() {
     const lines = correct ? scenario.hype_lines : scenario.roast_lines;
     setResult({ correct, line: pickLine(lines, scenario.id), rubric });
     setMood((m) => Math.max(0, Math.min(100, m + (correct ? 14 : -16))));
-    if (correct) markComplete(scenario.id);
+    // Progress tracks scenarios the player has worked through, right or wrong.
+    markComplete(scenario.id);
   }
 
   function next() {
