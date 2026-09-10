@@ -34,7 +34,7 @@ export const Route = createFileRoute("/lesson/$trackId")({
 type Result = {
   correct: boolean;
   line: string;
-  rubric?: RubricResult[];
+  rubric?: RubricResult[] | undefined;
 };
 
 function Lesson() {
