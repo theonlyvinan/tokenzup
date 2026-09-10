@@ -199,7 +199,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
           </div>
 
           {/* The token-breaking animation lives entirely inside this card. */}
-          <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+          <div className="depth-elevated mt-5 overflow-hidden rounded-2xl">
             <div className="border-b border-border bg-muted/60 px-4 py-3">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Your prompt
@@ -227,7 +227,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                 {current?.tokens.map((token, index) => (
                   <span
                     key={`${token}-${index}`}
-                    className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary`}
+                    className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary shadow-sm`}
                   >
                     {token.replace(/^ /, "·")}
                   </span>
@@ -237,7 +237,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                 key={`count-${demo}`}
                 className="mt-4 flex items-center justify-center gap-2 animate-token-count"
               >
-                <span className="grid size-6 place-items-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground">
+                <span className="grid size-6 place-items-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground shadow-sm">
                   {current?.tokens.length}
                 </span>
                 <span className="text-xs font-semibold">tokens</span>
