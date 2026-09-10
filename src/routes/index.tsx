@@ -299,16 +299,16 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
             </p>
           </div>
 
-          <div className="mt-auto flex gap-2">
+          <div className="mt-auto flex gap-2 lg:gap-3">
             <button
               onClick={() => setPage(0)}
-              className="rounded-2xl border border-border bg-card px-5 py-4 font-display text-base font-semibold"
+              className="rounded-2xl border border-border bg-card px-5 py-4 font-display text-base font-semibold lg:px-6 lg:py-5"
             >
               ←
             </button>
             <button
               onClick={onDone}
-              className="flex-1 rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+              className="flex-1 rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground lg:py-5"
             >
               Let's go
             </button>
