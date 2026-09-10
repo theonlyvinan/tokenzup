@@ -154,21 +154,12 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
   const current = TOKEN_DEMOS[demo] ?? TOKEN_DEMOS[0];
 
   return (
-    <section
-      aria-labelledby="token-explainer-title"
-      className="flex flex-1 flex-col"
-    >
+    <section className="flex flex-1 flex-col">
       {page === 0 ? (
         <div key="defs" className="animate-sheet flex flex-1 flex-col">
           <span className="w-fit rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary ring-1 ring-primary/20">
             15-second explainer · 1 of 2
           </span>
-          <h1
-            id="token-explainer-title"
-            className="mt-3 font-display text-2xl font-semibold leading-tight"
-          >
-            What AI actually reads
-          </h1>
 
           <div className="mt-5 grid grid-cols-2 gap-3">
             {DEFS.map((d) => (
