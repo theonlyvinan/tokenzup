@@ -129,126 +129,198 @@ const DEFS = [
   },
 ];
 
-function TokenExplainer() {
+function TokenExplainer({ onDone }: { onDone: () => void }) {
+  const [page, setPage] = useState(0);
   const [demo, setDemo] = useState(0);
 
   useEffect(() => {
+    if (page !== 0) return;
     const timer = window.setInterval(
       () => setDemo((current) => (current + 1) % TOKEN_DEMOS.length),
       3200,
     );
     return () => window.clearInterval(timer);
-  }, []);
+  }, [page]);
 
   const current = TOKEN_DEMOS[demo] ?? TOKEN_DEMOS[0];
 
   return (
-    <section aria-labelledby="token-explainer-title">
-      <span className="w-fit rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary ring-1 ring-primary/20">
-        15-second explainer
-      </span>
-      <h1
-        id="token-explainer-title"
-        className="mt-3 font-display text-2xl font-semibold leading-tight"
-      >
-        Prompts & tokens
-      </h1>
+    <section
+      aria-labelledby="token-explainer-title"
+      className="flex flex-1 flex-col"
+    >
+      {page === 0 ? (
+        <div key="defs" className="animate-sheet flex flex-1 flex-col">
+          <span className="w-fit rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary ring-1 ring-primary/20">
+            15-second explainer · 1 of 2
+          </span>
+          <h1
+            id="token-explainer-title"
+            className="mt-3 font-display text-2xl font-semibold leading-tight"
+          >
+            Prompts & tokens
+          </h1>
 
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        {DEFS.map((d) => (
-          <div key={d.term} className="rounded-2xl border border-border bg-card p-3">
-            <span className="grid size-8 place-items-center rounded-full bg-foreground/5 text-base" aria-hidden="true">
-              {d.emoji}
-            </span>
-            <p className="mt-2 font-display text-base font-semibold">{d.term}</p>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">{d.tag}</p>
-            <p className="mt-1 text-xs leading-snug text-muted-foreground">{d.def}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* The token-breaking animation lives entirely inside this card. */}
-      <div className="mt-3 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-        <div className="border-b border-border bg-muted/60 px-4 py-2.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            Your prompt
-          </p>
-          <p key={`sentence-${demo}`} className="mt-0.5 animate-token-sentence font-display text-base font-semibold">
-            “{current?.sentence}”
-          </p>
-        </div>
-
-        <div className="relative px-4 py-4">
-          <div className="mx-auto flex w-fit flex-col items-center text-primary" aria-hidden="true">
-            <span className="animate-token-cut text-lg">✂</span>
-            <span className="h-3 w-px bg-primary/30" />
-          </div>
-          <div key={`tokens-${demo}`} className="flex min-h-11 flex-wrap justify-center gap-1.5">
-            {current?.tokens.map((token, index) => (
-              <span
-                key={`${token}-${index}`}
-                className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary`}
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            {DEFS.map((d) => (
+              <div
+                key={d.term}
+                className="rounded-2xl border border-border bg-card p-4"
               >
-                {token.replace(/^ /, "·")}
-              </span>
+                <span
+                  className="grid size-9 place-items-center rounded-full bg-foreground/5 text-lg"
+                  aria-hidden="true"
+                >
+                  {d.emoji}
+                </span>
+                <p className="mt-3 font-display text-lg font-semibold">
+                  {d.term}
+                </p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                  {d.tag}
+                </p>
+                <p className="mt-1.5 text-sm leading-snug text-muted-foreground">
+                  {d.def}
+                </p>
+              </div>
             ))}
           </div>
-          <div key={`count-${demo}`} className="mt-3 flex items-center justify-center gap-2 animate-token-count">
-            <span className="grid size-6 place-items-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground">
-              {current?.tokens.length}
-            </span>
-            <span className="text-xs font-semibold">tokens</span>
+
+          {/* The token-breaking animation lives entirely inside this card. */}
+          <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <div className="border-b border-border bg-muted/60 px-4 py-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Your prompt
+              </p>
+              <p
+                key={`sentence-${demo}`}
+                className="mt-1 animate-token-sentence font-display text-base font-semibold"
+              >
+                “{current?.sentence}”
+              </p>
+            </div>
+
+            <div className="relative px-4 py-5">
+              <div
+                className="mx-auto flex w-fit flex-col items-center text-primary"
+                aria-hidden="true"
+              >
+                <span className="animate-token-cut text-lg">✂</span>
+                <span className="h-3 w-px bg-primary/30" />
+              </div>
+              <div
+                key={`tokens-${demo}`}
+                className="flex min-h-11 flex-wrap justify-center gap-1.5"
+              >
+                {current?.tokens.map((token, index) => (
+                  <span
+                    key={`${token}-${index}`}
+                    className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary`}
+                  >
+                    {token.replace(/^ /, "·")}
+                  </span>
+                ))}
+              </div>
+              <div
+                key={`count-${demo}`}
+                className="mt-4 flex items-center justify-center gap-2 animate-token-count"
+              >
+                <span className="grid size-6 place-items-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground">
+                  {current?.tokens.length}
+                </span>
+                <span className="text-xs font-semibold">tokens</span>
+              </div>
+            </div>
+
+            <div
+              className="flex justify-center gap-1.5 border-t border-border py-2.5"
+              aria-hidden="true"
+            >
+              {TOKEN_DEMOS.map((item, index) => (
+                <span
+                  key={item.sentence}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${index === demo ? "w-6 bg-primary" : "w-1.5 bg-foreground/15"}`}
+                />
+              ))}
+            </div>
           </div>
+
+          <button
+            onClick={() => setPage(1)}
+            className="mt-auto w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+          >
+            Why tokens matter →
+          </button>
         </div>
+      ) : (
+        <div key="cost" className="animate-sheet flex flex-1 flex-col">
+          <span className="w-fit rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary ring-1 ring-primary/20">
+            15-second explainer · 2 of 2
+          </span>
+          <h1
+            id="token-explainer-title"
+            className="mt-3 font-display text-2xl font-semibold leading-tight"
+          >
+            Why tokens matter
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            AI apps charge by the token — every token you send and every token
+            you get back.
+          </p>
 
-        <div className="flex justify-center gap-1.5 border-t border-border py-2.5" aria-hidden="true">
-          {TOKEN_DEMOS.map((item, index) => (
-            <span
-              key={item.sentence}
-              className={`h-1.5 rounded-full transition-all duration-300 ${index === demo ? "w-6 bg-primary" : "w-1.5 bg-foreground/15"}`}
-            />
-          ))}
-        </div>
-      </div>
+          <div className="mt-6 rounded-2xl border border-border bg-card p-5">
+            <p className="font-display text-lg font-semibold">
+              Tokens = money 💸
+            </p>
 
-      {/* Token cost diagram */}
-      <div className="mt-3 rounded-2xl border border-border bg-card p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Why tokens matter
-        </p>
-        <p className="mt-0.5 font-display text-base font-semibold">Tokens = money 💸</p>
-
-        <div className="mt-3 space-y-3">
-          <div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold">Long messy prompt</span>
-              <span className="text-muted-foreground">~500 tokens</span>
+            <div className="mt-5 space-y-6">
+              <div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-semibold">Long messy prompt</span>
+                  <span className="text-muted-foreground">~500 tokens</span>
+                </div>
+                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10">
+                  <div className="animate-token-meter h-full w-full rounded-full bg-primary" />
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  💰💰💰💰💰 gone. And the answer probably still mid.
+                </p>
+              </div>
+              <div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-semibold">Short clear prompt</span>
+                  <span className="text-muted-foreground">~50 tokens</span>
+                </div>
+                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10">
+                  <div className="animate-token-meter h-full w-[10%] rounded-full bg-lime" />
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  💰 gone. Same answer, way cheaper.
+                </p>
+              </div>
             </div>
-            <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-foreground/10">
-              <div className="h-full w-full rounded-full bg-primary" />
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              💰💰💰💰💰 gone. And the answer probably still mid.
+
+            <p className="mt-6 rounded-xl bg-foreground/5 px-3 py-2.5 text-center text-sm font-semibold">
+              Fewer, clearer tokens = better answers that cost less.
             </p>
           </div>
-          <div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold">Short clear prompt</span>
-              <span className="text-muted-foreground">~50 tokens</span>
-            </div>
-            <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-foreground/10">
-              <div className="h-full w-[10%] rounded-full bg-lime" />
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              💰 gone. Same answer, way cheaper.
-            </p>
+
+          <div className="mt-auto flex gap-2">
+            <button
+              onClick={() => setPage(0)}
+              className="rounded-2xl border border-border bg-card px-5 py-4 font-display text-base font-semibold"
+            >
+              ←
+            </button>
+            <button
+              onClick={onDone}
+              className="flex-1 rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+            >
+              Let's go
+            </button>
           </div>
         </div>
-
-        <p className="mt-3 text-center text-xs font-semibold text-foreground/80">
-          Fewer, clearer tokens = better answers that cost less.
-        </p>
-      </div>
+      )}
     </section>
   );
 }
