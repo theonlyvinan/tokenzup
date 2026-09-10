@@ -562,7 +562,7 @@
           "id": "ms_01",
           "difficulty": 1,
           "challenge_type": "model_match",
-          "prompt_text": "You need to fix spelling in a two-sentence text. Which model is the smartest pick?",
+          "prompt_text": "You need to fix spelling in a two-sentence text. A lightweight model costs about $0.50 per million tokens, while a top reasoning model can cost 30× more. Which is the smartest pick?",
           "options": [
             {
               "id": "a",
@@ -586,25 +586,25 @@
             "Exactly — tiny task, lightweight model, tiny bill.",
             "Correct. Save the expensive brainpower for an actually hard problem."
           ],
-          "explanation_text": "Haiku-style and mini models are ideal for short rewrites, extraction, classification, and simple questions. They use less compute, respond faster, and usually cost less than premium models."
+          "explanation_text": "Haiku-style and mini models are ideal for short rewrites, extraction, classification, and simple questions. They use less compute, respond faster, and usually cost a fraction of premium models. A two-sentence spell check does not need 30× more reasoning power."
         },
         {
           "id": "ms_02",
           "difficulty": 2,
           "challenge_type": "model_match",
-          "prompt_text": "You want feedback on a 900-word history essay: structure, weak evidence, and three specific revisions. Best pick?",
+          "prompt_text": "You want feedback on a 900-word history essay: structure, weak evidence, and three specific revisions. A 900-word prompt is roughly 1,300 tokens. Which model gives the best value?",
           "options": [
             {
               "id": "a",
-              "text": "Claude Haiku or an OpenAI mini model"
+              "text": "Claude Haiku or an OpenAI mini model — may miss subtle feedback"
             },
             {
               "id": "b",
-              "text": "Claude Sonnet or an OpenAI flagship model"
+              "text": "Claude Sonnet or an OpenAI flagship model — balanced quality and cost"
             },
             {
               "id": "c",
-              "text": "Claude Opus or the heaviest reasoning model"
+              "text": "Claude Opus or the heaviest reasoning model — strongest but most expensive"
             }
           ],
           "correct_answer": "b",
@@ -616,13 +616,13 @@
             "Sonnet-level effort is the sweet spot: capable without going full wallet-eater.",
             "Correct — medium complexity deserves a balanced model."
           ],
-          "explanation_text": "Sonnet-style or flagship general models balance quality, speed, and price. Use them for thoughtful writing feedback, analysis, and multi-part instructions that need care but not maximum reasoning."
+          "explanation_text": "Sonnet-style or flagship general models balance quality, speed, and price. They handle thoughtful writing feedback, analysis, and multi-part instructions well. Opus would cost several times more for a task that does not need maximum reasoning."
         },
         {
           "id": "ms_03",
           "difficulty": 3,
           "challenge_type": "model_match",
-          "prompt_text": "You must compare six research papers, find contradictions, and build a carefully sourced argument. Which effort level fits?",
+          "prompt_text": "You must compare six research papers, find contradictions, and build a carefully sourced argument. The six papers could be 15,000 input tokens. Which effort level fits?",
           "options": [
             {
               "id": "a",
@@ -634,7 +634,7 @@
             },
             {
               "id": "c",
-              "text": "Opus / advanced reasoning — highest effort"
+              "text": "Opus / advanced reasoning — highest effort and cost"
             }
           ],
           "correct_answer": "c",
@@ -646,13 +646,13 @@
             "Correct — this is when premium reasoning can earn its higher token cost.",
             "Yep. Hard synthesis is a valid reason to bring out the heavyweight."
           ],
-          "explanation_text": "Use an Opus-class or advanced reasoning model when mistakes matter and the task requires deep synthesis across many sources. It costs more, so reserve it for work where the extra reasoning is valuable."
+          "explanation_text": "Use an Opus-class or advanced reasoning model when mistakes matter and the task requires deep synthesis across many sources. It costs more per token, but missing a contradiction or sourcing error would cost more in time and accuracy. Reserve it for work where the extra reasoning is valuable."
         },
         {
           "id": "ms_04",
           "difficulty": 2,
           "challenge_type": "model_match",
-          "prompt_text": "You have 200 product reviews and only need each labeled positive, neutral, or negative. Best choice?",
+          "prompt_text": "You have 200 product reviews and only need each labeled positive, neutral, or negative. Each review is about 80 tokens. Which choice keeps the bill lowest?",
           "options": [
             {
               "id": "a",
@@ -676,13 +676,13 @@
             "Correct — repeatable, simple work belongs on the cheaper model.",
             "Nice. High volume plus low complexity equals lightweight model."
           ],
-          "explanation_text": "Classification is usually simple but can involve lots of input tokens. A lightweight model keeps the per-token cost down, which matters when the same task runs hundreds of times."
+          "explanation_text": "Classification is usually simple but involves lots of input tokens — 200 reviews × 80 tokens = 16,000 tokens. A lightweight model keeps the per-token cost down, which matters when the same task runs hundreds of times."
         },
         {
           "id": "ms_05",
           "difficulty": 2,
           "challenge_type": "model_match",
-          "prompt_text": "A mini model keeps giving vague travel plans. Before paying for a stronger model, what should you try?",
+          "prompt_text": "A mini model keeps giving vague travel plans. Upgrading to a bigger model could cost 5–10× more per token. What should you try first?",
           "options": [
             {
               "id": "a",
@@ -706,13 +706,13 @@
             "Exactly — better instructions can beat a costly model upgrade.",
             "Correct. Fix the prompt before throwing more compute at it."
           ],
-          "explanation_text": "Model choice and prompt quality work together. A clear prompt with context, constraints, and format can make a cheaper model perform well; upgrade only when the task itself needs more reasoning."
+          "explanation_text": "Model choice and prompt quality work together. A clear prompt with context, constraints, and format can make a cheaper model perform well. Upgrading to a model that costs 5–10× more should be the second step, not the first."
         },
         {
           "id": "ms_06",
           "difficulty": 2,
           "challenge_type": "model_match",
-          "prompt_text": "You need Python code for a small calculator, plus tests and a short explanation. Which choice is sensible?",
+          "prompt_text": "You need Python code for a small calculator, plus tests and a short explanation. A mini model might cost under a cent, while Opus could cost 10–20× more. Which is sensible?",
           "options": [
             {
               "id": "a",
@@ -736,13 +736,13 @@
             "Correct — capable coding, solid instructions, no unnecessary maximum tier.",
             "Yep. Balanced models handle normal coding work without premium overkill."
           ],
-          "explanation_text": "For normal coding, a strong general or coding-capable model is often enough. Include the language, requirements, existing code, errors, and test expectations before escalating to the highest reasoning tier."
+          "explanation_text": "For normal coding, a strong general or coding-capable model is often enough. It costs more than a mini model but far less than the top reasoning tier. Include the language, requirements, existing code, errors, and test expectations before escalating further."
         },
         {
           "id": "ms_07",
           "difficulty": 3,
           "challenge_type": "model_match",
-          "prompt_text": "A hard scheduling problem has dozens of rules, conflicts, and no obvious solution. What should you choose?",
+          "prompt_text": "A hard scheduling problem has dozens of rules, conflicts, and no obvious solution. The prompt is 3,000 tokens and needs deep reasoning. What should you choose?",
           "options": [
             {
               "id": "a",
@@ -766,13 +766,13 @@
             "Correct — complex constraints are where reasoning models justify the price.",
             "Exactly. Pay for deeper reasoning when the task truly demands it."
           ],
-          "explanation_text": "Advanced reasoning models spend more effort working through constraints and trade-offs. They may be slower and more expensive, but they are appropriate for hard planning, math, and logic problems."
+          "explanation_text": "Advanced reasoning models spend more effort working through constraints and trade-offs. They may be slower and more expensive per token, but they are appropriate for hard planning, math, and logic problems where a wrong answer wastes more than the extra cost."
         },
         {
           "id": "ms_08",
           "difficulty": 2,
           "challenge_type": "model_match",
-          "prompt_text": "You need to summarize the same 40-page report every morning. What saves the most money over time?",
+          "prompt_text": "You need to summarize the same 40-page report every morning. It is about 10,000 tokens. Opus costs roughly 20× more per token than a capable lower-cost model. What saves the most money over time?",
           "options": [
             {
               "id": "a",
@@ -796,13 +796,13 @@
             "Correct — cheaper model plus fewer input tokens is the power combo.",
             "Exactly. Repeated tasks are where token efficiency really stacks up."
           ],
-          "explanation_text": "Cost depends on both the model rate and the number of input/output tokens. For repeated workflows, use the least expensive capable model and avoid resending text the task does not need."
+          "explanation_text": "Cost depends on both the model rate and the number of input/output tokens. If Opus is 20× more per token and you send 10,000 tokens daily, the bill grows fast. For repeated workflows, use the least expensive capable model and avoid resending text the task does not need."
         },
         {
           "id": "ms_09",
           "difficulty": 2,
           "challenge_type": "model_match",
-          "prompt_text": "You want an actual poster image, then a short caption for it. What is the best workflow?",
+          "prompt_text": "You want an actual poster image, then a short caption for it. Image generation has its own pricing, and text captions are cheap. What is the best workflow?",
           "options": [
             {
               "id": "a",
@@ -826,13 +826,13 @@
             "Correct — match each part to the right tool and effort level.",
             "Perfect. Visual model for pixels, light text model for the easy caption."
           ],
-          "explanation_text": "First choose the right modality: text, image, audio, or video. Then choose the effort level. A specialized image model creates the poster; a low-cost text model can handle the simple caption."
+          "explanation_text": "First choose the right modality: text, image, audio, or video. Then choose the effort level. A specialized image model creates the poster; a low-cost text model can handle the simple caption without adding expensive reasoning tokens."
         },
         {
           "id": "ms_10",
           "difficulty": 3,
           "challenge_type": "model_match",
-          "prompt_text": "Which rule is best when choosing between Haiku, Sonnet, Opus, or comparable OpenAI models?",
+          "prompt_text": "Which rule is best when choosing between Haiku, Sonnet, Opus, or comparable OpenAI models, considering cost differences can be 10–30×?",
           "options": [
             {
               "id": "a",
@@ -856,7 +856,7 @@
             "That is the rule: right-size the model, then escalate with a reason.",
             "Correct — cheapest capable first, heavier only when the work earns it."
           ],
-          "explanation_text": "Think in effort tiers. Haiku or mini for simple, high-volume work; Sonnet or flagship for most thoughtful everyday tasks; Opus or advanced reasoning for genuinely difficult problems. Clear prompts and smaller inputs reduce cost at every tier."
+          "explanation_text": "Think in effort tiers. Haiku or mini for simple, high-volume work; Sonnet or flagship for most thoughtful everyday tasks; Opus or advanced reasoning for genuinely difficult problems. Because cost differences can be 10–30× per token, picking the right tier matters as much as writing a clear prompt."
         }
       ]
     },
