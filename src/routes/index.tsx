@@ -120,16 +120,26 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
 
 const TOKEN_DEMOS = [
   {
-    sentence: "Write my excuse for missing gym class",
-    tokens: ["Write", " my", " excuse", " for", " missing", " gym", " class"],
+    sentence: "That prompt was mid, no cap.",
+    tokens: ["That", " prompt", " was", " mid", ",", " no", " cap", "."],
   },
   {
-    sentence: "Roast my little brother's haircut",
-    tokens: ["Roast", " my", " little", " brother", "'s", " hair", "cut"],
-  },
-  {
-    sentence: "Unbelievable!",
-    tokens: ["Un", "believ", "able", "!"],
+    sentence: "According to my calculations, that was catastrophically incorrect. Bazinga.",
+    tokens: [
+      "According",
+      " to",
+      " my",
+      " calculations",
+      ",",
+      " that",
+      " was",
+      " catastrophic",
+      "ally",
+      " incorrect",
+      ".",
+      " Bazinga",
+      ".",
+    ],
   },
 ];
 
