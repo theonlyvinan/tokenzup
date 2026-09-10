@@ -186,13 +186,19 @@ function Lesson() {
                       : reveal && picked
                         ? "bg-magenta/15 ring-magenta depth-card"
                         : picked
-                          ? "bg-primary/15 ring-primary depth-card"
+                          ? "bg-card ring-2 ring-primary depth-card shadow-sm"
                           : "glass ring-border hover:-translate-y-0.5"
                   }`}
                   style={{ animationDelay: `${n * 45}ms` }}
                 >
-                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-foreground/5 font-display text-sm font-semibold text-muted-foreground shadow-sm">
-                    {o.id.toUpperCase()}
+                  <span
+                    className={`grid size-7 shrink-0 place-items-center rounded-lg font-display text-sm font-semibold shadow-sm transition-colors ${
+                      !reveal && picked
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-foreground/5 text-muted-foreground"
+                    }`}
+                  >
+                    {!reveal && picked ? "✓" : o.id.toUpperCase()}
                   </span>
                   <span className="text-sm leading-snug text-foreground/85">{o.text}</span>
                 </button>
