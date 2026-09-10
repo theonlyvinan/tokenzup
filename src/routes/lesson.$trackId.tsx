@@ -335,7 +335,22 @@ function FeedbackSheet({
   );
 }
 
+const ROASTS = [
+  "That was a choice 💀",
+  "Certified bruh moment",
+  "The AI felt that one",
+  "Tokens were harmed in this answer",
+  "NPC energy, not gonna lie",
+  "Bro rage-baited the model",
+  "Delulu is not the solulu",
+  "Absolute clown behavior 🤡",
+];
+
 function ReactionBurst({ good }: { good: boolean }) {
+  const roast = useMemo(
+    () => ROASTS[Math.floor(Math.random() * ROASTS.length)],
+    []
+  );
   return (
     <div
       aria-hidden="true"
@@ -351,7 +366,7 @@ function ReactionBurst({ good }: { good: boolean }) {
             : "bg-primary text-primary-foreground"
         }`}
       >
-        {good ? "Absolutely cooked" : "Oof. Plot twist."}
+        {good ? "Absolutely cooked" : roast}
       </span>
     </div>
   );
