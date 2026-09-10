@@ -90,10 +90,10 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
                 <button
                   key={a}
                   onClick={() => setAvatar(a)}
-                  className={`grid aspect-square place-items-center rounded-2xl text-3xl ring-1 transition-transform active:scale-95 ${
+                  className={`grid aspect-square place-items-center rounded-2xl text-3xl ring-1 transition-all active:scale-95 ${
                     avatar === a
-                      ? "bg-primary/20 ring-2 ring-primary"
-                      : "glass ring-border"
+                      ? "bg-primary/20 ring-2 ring-primary depth-button"
+                      : "glass ring-border hover:shadow-md"
                   }`}
                 >
                   {a}
@@ -103,7 +103,7 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
             <button
               disabled={!avatar}
               onClick={() => setStep(1)}
-              className="mt-auto mb-12 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground disabled:opacity-40"
+              className="mt-auto mb-12 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground depth-button transition-all active:scale-[0.98] active:depth-button-active disabled:opacity-40 disabled:shadow-none"
             >
               That's me
             </button>
@@ -183,7 +183,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
             {DEFS.map((d) => (
               <div
                 key={d.term}
-                className="rounded-2xl border border-border bg-card p-4"
+                className="depth-card rounded-2xl p-4"
               >
                 <p className="font-display text-lg font-semibold">
                   {d.term}
@@ -199,7 +199,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
           </div>
 
           {/* The token-breaking animation lives entirely inside this card. */}
-          <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+          <div className="depth-elevated mt-5 overflow-hidden rounded-2xl">
             <div className="border-b border-border bg-muted/60 px-4 py-3">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Your prompt
@@ -227,7 +227,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                 {current?.tokens.map((token, index) => (
                   <span
                     key={`${token}-${index}`}
-                    className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary`}
+                    className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary shadow-sm`}
                   >
                     {token.replace(/^ /, "·")}
                   </span>
@@ -237,7 +237,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                 key={`count-${demo}`}
                 className="mt-4 flex items-center justify-center gap-2 animate-token-count"
               >
-                <span className="grid size-6 place-items-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground">
+                <span className="grid size-6 place-items-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground shadow-sm">
                   {current?.tokens.length}
                 </span>
                 <span className="text-xs font-semibold">tokens</span>
@@ -259,7 +259,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
 
           <button
             onClick={() => setPage(1)}
-            className="mt-auto mb-12 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+            className="mt-auto mb-12 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground depth-button transition-all active:scale-[0.98] active:depth-button-active"
           >
             Why tokens matter →
           </button>
@@ -280,7 +280,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
             you get back.
           </p>
 
-          <div className="mt-6 rounded-2xl border border-border bg-card p-5">
+          <div className="depth-elevated mt-6 rounded-2xl p-5">
             <p className="font-display text-lg font-semibold">
               Tokens = money 💸
             </p>
@@ -291,7 +291,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                   <span className="font-semibold">Long messy prompt</span>
                   <span className="text-muted-foreground">~500 tokens</span>
                 </div>
-                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10">
+                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10 shadow-inner">
                   <div className="animate-token-meter h-full w-full rounded-full bg-primary" />
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
@@ -303,7 +303,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                   <span className="font-semibold">Short clear prompt</span>
                   <span className="text-muted-foreground">~50 tokens</span>
                 </div>
-                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10">
+                <div className="mt-2 h-3 overflow-hidden rounded-full bg-foreground/10 shadow-inner">
                   <div className="animate-token-meter h-full w-[10%] rounded-full bg-lime" />
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
@@ -312,7 +312,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
               </div>
             </div>
 
-            <p className="mt-6 rounded-xl bg-foreground/5 px-3 py-2.5 text-center text-sm font-semibold">
+            <p className="mt-6 rounded-xl bg-foreground/5 px-3 py-2.5 text-center text-sm font-semibold ring-1 ring-border">
               Fewer, clearer tokens = better answers that cost less.
             </p>
           </div>
@@ -320,13 +320,13 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
            <div className="mt-auto mb-12 flex gap-2">
             <button
               onClick={() => setPage(0)}
-              className="rounded-2xl border border-border bg-card px-5 py-4 font-display text-base font-semibold"
+              className="depth-card rounded-2xl px-5 py-4 font-display text-base font-semibold transition-all active:scale-[0.98] active:depth-button-active"
             >
               ←
             </button>
             <button
               onClick={onDone}
-              className="flex-1 rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+              className="flex-1 rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground depth-button transition-all active:scale-[0.98] active:depth-button-active"
             >
               Let's go
             </button>
@@ -354,7 +354,7 @@ function TrackMap() {
                 {profile.streak}
               </span>
             </div>
-            <div className="grid size-9 place-items-center rounded-full bg-cyan/20 text-lg ring-1 ring-cyan/30">
+            <div className="grid size-9 place-items-center rounded-full bg-cyan/20 text-lg ring-1 ring-cyan/30 shadow-sm">
               {profile.avatar}
             </div>
           </div>
@@ -380,15 +380,15 @@ function TrackMap() {
               <Link
                 to="/lesson/$trackId"
                 params={{ trackId: track.track_id }}
-                className="block rounded-3xl glass p-4 transition-transform active:scale-[0.98]"
+                className="block rounded-3xl glass p-4 transition-all hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 <div className="flex items-center gap-3">
-                  <div className="grid size-12 shrink-0 place-items-center self-center rounded-2xl bg-muted text-primary ring-1 ring-border">
+                  <div className="grid size-12 shrink-0 place-items-center self-center rounded-2xl bg-muted text-primary ring-1 ring-border shadow-sm">
                     <TrackIcon className="size-5" strokeWidth={1.8} aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-foreground/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      <span className="rounded-full bg-foreground/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground ring-1 ring-border">
                         Track {TRACK_LETTER[track.track_id]}
                       </span>
                       <span className="text-xs text-muted-foreground">
@@ -404,14 +404,14 @@ function TrackMap() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center gap-1.5">
+                <div className="mt-3 flex items-center justify-center gap-2">
                   {track.scenarios.map((s) => {
                     const cleared = profile.completed.includes(s.id);
                     return (
                       <div
                         key={s.id}
-                        className={`h-2 flex-1 rounded-full ${
-                          cleared ? "bg-primary/15" : "bg-muted-foreground/25"
+                        className={`size-2 rounded-full ${
+                          cleared ? "bg-primary/40" : "bg-muted-foreground/25"
                         }`}
                       />
                     );
@@ -424,7 +424,7 @@ function TrackMap() {
               {track.track_id === "token_basics" && (
                 <Link
                   to="/calculator"
-                  className="mt-3 flex items-center justify-between rounded-2xl border border-dashed border-primary/40 bg-primary/5 px-4 py-3 transition-transform active:scale-[0.98]"
+                  className="depth-card mt-3 flex items-center justify-between rounded-2xl border-dashed border-primary/40 bg-primary/5 px-4 py-3 transition-all active:scale-[0.98]"
                 >
                   <div>
                     <p className="font-display text-sm font-semibold">
@@ -443,7 +443,7 @@ function TrackMap() {
 
           <Link
             to="/tokenwhiz"
-            className="block rounded-2xl border border-border bg-card px-4 py-3 text-center transition-transform active:scale-[0.98]"
+            className="depth-card block rounded-2xl px-4 py-3 text-center transition-all active:scale-[0.98]"
           >
             <p className="font-display text-sm font-semibold">
               🪙 Made by <span className="text-primary">TokenWhiz</span>

@@ -75,7 +75,7 @@ function Calculator() {
         <header className="flex items-center gap-3">
           <Link
             to="/"
-            className="grid size-9 place-items-center rounded-full glass text-lg"
+            className="grid size-9 place-items-center rounded-full glass text-lg transition-all active:scale-95 active:depth-button-active"
             aria-label="Back to tracks"
           >
             ←
@@ -90,12 +90,12 @@ function Calculator() {
           </div>
         </header>
 
-        <div className="mt-5 rounded-2xl border border-border bg-card p-4">
+        <div className="depth-elevated mt-5 rounded-2xl p-4">
           <div className="flex items-center justify-between">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Your prompt (input)
             </p>
-            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary ring-1 ring-primary/20">
+            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary ring-1 ring-primary/20 shadow-sm">
               ~{inputTokens} tokens
             </span>
           </div>
@@ -103,19 +103,19 @@ function Calculator() {
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             rows={4}
-            className="mt-2 w-full resize-none rounded-xl bg-muted/60 p-3 text-sm leading-relaxed ring-1 ring-border outline-none focus:ring-primary"
+            className="mt-2 w-full resize-none rounded-xl bg-muted/60 p-3 text-sm leading-relaxed ring-1 ring-border outline-none focus:ring-primary shadow-inner"
           />
           <p className="mt-1.5 text-[11px] text-muted-foreground">
             Roughly 1 token ≈ 4 characters. Longer prompt = more input tokens.
           </p>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-card p-4">
+        <div className="depth-elevated mt-4 rounded-2xl p-4">
           <div className="flex items-center justify-between">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Answer length (output)
             </p>
-            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary ring-1 ring-primary/20">
+            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary ring-1 ring-primary/20 shadow-sm">
               ~{outputTokens} tokens
             </span>
           </div>
@@ -143,10 +143,10 @@ function Calculator() {
               <button
                 key={m.id}
                 onClick={() => setModelId(m.id)}
-                className={`w-full rounded-2xl border p-3.5 text-left transition-transform active:scale-[0.99] ${
+                className={`w-full rounded-2xl p-3.5 text-left transition-all active:scale-[0.99] ${
                   active
-                    ? "border-primary bg-primary/10 ring-1 ring-primary"
-                    : "border-border bg-card"
+                    ? "border border-primary bg-primary/10 ring-1 ring-primary depth-card"
+                    : "depth-card hover:-translate-y-0.5"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -165,7 +165,7 @@ function Calculator() {
           })}
         </div>
 
-        <div className="mt-5 rounded-2xl border border-primary/25 bg-primary/5 p-5 text-center">
+        <div className="mt-5 rounded-2xl border border-primary/25 bg-primary/5 p-5 text-center shadow-[var(--inner-highlight),var(--shadow-elevated)]">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Estimated cost
           </p>
@@ -178,7 +178,7 @@ function Calculator() {
           </p>
         </div>
 
-        <div className="mt-4 rounded-2xl bg-foreground/5 p-4">
+        <div className="depth-card mt-4 rounded-2xl bg-foreground/5 p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             🍵 The tea
           </p>
