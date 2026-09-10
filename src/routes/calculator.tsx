@@ -137,29 +137,52 @@ function Calculator() {
         </div>
 
         <div className="mt-4 space-y-2.5">
+          <p className="pl-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Pick a model tier
+          </p>
           {MODELS.map((m) => {
             const active = m.id === modelId;
             return (
               <button
                 key={m.id}
                 onClick={() => setModelId(m.id)}
+                aria-pressed={active}
                 className={`w-full rounded-2xl p-3.5 text-left transition-all active:scale-[0.99] ${
                   active
-                    ? "border border-primary bg-primary/10 ring-1 ring-primary depth-card"
+                    ? "border border-primary bg-primary/10 ring-2 ring-primary depth-card"
                     : "depth-card hover:-translate-y-0.5"
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-sm font-semibold">
-                    {m.name}
+                <div className="flex min-w-0 items-start gap-3">
+                  <span
+                    className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 ${
+                      active
+                        ? "border-primary bg-primary text-[11px] font-bold text-primary-foreground"
+                        : "border-muted-foreground/40"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {active ? "✓" : ""}
                   </span>
-                  <span className="text-[11px] text-muted-foreground">
-                    {m.inputPer1k}¢ in / {m.outputPer1k}¢ out per 1K
-                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-display text-sm font-semibold">
+                        {m.name}
+                      </span>
+                      {active && (
+                        <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
+                          Selected
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-muted-foreground">
+                      {m.inputPer1k} in / {m.outputPer1k} out credits per 1K tokens
+                    </p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {m.example} · {m.vibe}
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {m.example} · {m.vibe}
-                </p>
               </button>
             );
           })}
