@@ -95,7 +95,7 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
             <button
               disabled={!avatar}
               onClick={() => setStep(1)}
-              className="mt-auto w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground disabled:opacity-40"
+              className="mt-auto mb-4 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground disabled:opacity-40"
             >
               That's me
             </button>
@@ -241,7 +241,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
 
           <button
             onClick={() => setPage(1)}
-            className="mt-auto w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+            className="mt-auto mb-4 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
           >
             Why tokens matter →
           </button>
@@ -299,7 +299,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
             </p>
           </div>
 
-          <div className="mt-auto flex gap-2">
+          <div className="mt-auto mb-4 flex gap-2">
             <button
               onClick={() => setPage(0)}
               className="rounded-2xl border border-border bg-card px-5 py-4 font-display text-base font-semibold"
