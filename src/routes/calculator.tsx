@@ -1,0 +1,194 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { estimateTokens } from "@/lib/score-prompt";
+
+export const Route = createFileRoute("/calculator")({
+  head: () => ({
+    meta: [
+      { title: "Token Cost Calculator — TokenUp" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      {
+        name: "description",
+        content:
+          "Type a prompt, pick a model tier, and see what it costs in token-credits — input tokens plus output tokens.",
+      },
+      { property: "og:title", content: "Token Cost Calculator — TokenUp" },
+      {
+        property: "og:description",
+        content:
+          "Estimate AI cost by model, input tokens, and output tokens.",
+      },
+    ],
+  }),
+  component: Calculator,
+});
+
+// Illustrative prices in "token-credits" per 1K tokens (not real vendor prices).
+const MODELS = [
+  {
+    id: "mini",
+    name: "Mini tier",
+    example: "like Haiku / GPT mini",
+    inputPer1k: 1,
+    outputPer1k: 3,
+    vibe: "Fast + cheap. Great for simple tasks.",
+  },
+  {
+    id: "flagship",
+    name: "Flagship tier",
+    example: "like Sonnet / GPT flagship",
+    inputPer1k: 5,
+    outputPer1k: 15,
+    vibe: "Balanced. Writing, coding, homework help.",
+  },
+  {
+    id: "advanced",
+    name: "Advanced tier",
+    example: "like Opus / o-series reasoning",
+    inputPer1k: 20,
+    outputPer1k: 60,
+    vibe: "Big brain. Hard reasoning, worth it only when needed.",
+  },
+] as const;
+
+function Calculator() {
+  const [prompt, setPrompt] = useState(
+    "Explain photosynthesis like I'm 12, in 3 bullet points, with one funny example.",
+  );
+  const [outputTokens, setOutputTokens] = useState(150);
+  const [modelId, setModelId] = useState<(typeof MODELS)[number]["id"]>("flagship");
+
+  const inputTokens = estimateTokens(prompt);
+  const model = useMemo(
+    () => MODELS.find((m) => m.id === modelId) ?? MODELS[1],
+    [modelId],
+  );
+
+  const cost =
+    (inputTokens / 1000) * model.inputPer1k +
+    (outputTokens / 1000) * model.outputPer1k;
+
+  return (
+    <div className="relative min-h-screen">
+      <div className="relative mx-auto w-full max-w-[440px] px-4 py-5 pb-16">
+        <header className="flex items-center gap-3">
+          <Link
+            to="/"
+            className="grid size-9 place-items-center rounded-full glass text-lg"
+            aria-label="Back to tracks"
+          >
+            ←
+          </Link>
+          <div>
+            <h1 className="font-display text-xl font-semibold">
+              Token cost calculator
+            </h1>
+            <p className="text-xs text-muted-foreground">
+              Input tokens + output tokens × model price
+            </p>
+          </div>
+        </header>
+
+        <div className="mt-5 rounded-2xl border border-border bg-card p-4">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Your prompt (input)
+            </p>
+            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary ring-1 ring-primary/20">
+              ~{inputTokens} tokens
+            </span>
+          </div>
+          <textarea
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            rows={4}
+            className="mt-2 w-full resize-none rounded-xl bg-muted/60 p-3 text-sm leading-relaxed ring-1 ring-border outline-none focus:ring-primary"
+          />
+          <p className="mt-1.5 text-[11px] text-muted-foreground">
+            Roughly 1 token ≈ 4 characters. Longer prompt = more input tokens.
+          </p>
+        </div>
+
+        <div className="mt-4 rounded-2xl border border-border bg-card p-4">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Answer length (output)
+            </p>
+            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary ring-1 ring-primary/20">
+              ~{outputTokens} tokens
+            </span>
+          </div>
+          <input
+            type="range"
+            min={20}
+            max={1000}
+            step={10}
+            value={outputTokens}
+            onChange={(e) => setOutputTokens(Number(e.target.value))}
+            className="mt-3 w-full accent-primary"
+            aria-label="Output tokens"
+          />
+          <div className="flex justify-between text-[11px] text-muted-foreground">
+            <span>One-liner</span>
+            <span>Short answer</span>
+            <span>Full essay</span>
+          </div>
+        </div>
+
+        <div className="mt-4 space-y-2.5">
+          {MODELS.map((m) => {
+            const active = m.id === modelId;
+            return (
+              <button
+                key={m.id}
+                onClick={() => setModelId(m.id)}
+                className={`w-full rounded-2xl border p-3.5 text-left transition-transform active:scale-[0.99] ${
+                  active
+                    ? "border-primary bg-primary/10 ring-1 ring-primary"
+                    : "border-border bg-card"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-sm font-semibold">
+                    {m.name}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground">
+                    {m.inputPer1k}¢ in / {m.outputPer1k}¢ out per 1K
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {m.example} · {m.vibe}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-5 rounded-2xl border border-primary/25 bg-primary/5 p-5 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Estimated cost
+          </p>
+          <p className="mt-1 font-display text-4xl font-bold text-primary">
+            {cost < 10 ? cost.toFixed(2) : Math.round(cost)} credits
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            {inputTokens} in × {model.inputPer1k}¢ + {outputTokens} out ×{" "}
+            {model.outputPer1k}¢ (per 1K tokens)
+          </p>
+        </div>
+
+        <div className="mt-4 rounded-2xl bg-foreground/5 p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            🍵 The tea
+          </p>
+          <ul className="mt-2 space-y-1.5 text-sm leading-snug text-foreground/80">
+            <li>• Same prompt, different model = very different cost.</li>
+            <li>• Long answers cost more — ask for "3 bullets" not "an essay".</li>
+            <li>• Simple task on an advanced model = burning token-credits.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}

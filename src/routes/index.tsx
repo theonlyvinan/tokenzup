@@ -376,8 +376,8 @@ function TrackMap() {
             ).length;
             const pct = Math.round((done / track.scenarios.length) * 100);
             return (
+              <div key={track.track_id}>
               <Link
-                key={track.track_id}
                 to="/lesson/$trackId"
                 params={{ trackId: track.track_id }}
                 className="block rounded-3xl glass p-4 transition-transform active:scale-[0.98]"
@@ -421,6 +421,23 @@ function TrackMap() {
                   {pct === 100 ? "Cleared · replay" : pct === 0 ? "Start" : "Continue"}
                 </p>
               </Link>
+              {track.track_id === "token_basics" && (
+                <Link
+                  to="/calculator"
+                  className="mt-3 flex items-center justify-between rounded-2xl border border-dashed border-primary/40 bg-primary/5 px-4 py-3 transition-transform active:scale-[0.98]"
+                >
+                  <div>
+                    <p className="font-display text-sm font-semibold">
+                      🧮 Token cost calculator
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Type a prompt, pick a model, see the cost.
+                    </p>
+                  </div>
+                  <span className="text-primary">→</span>
+                </Link>
+              )}
+              </div>
             );
           })}
         </div>
