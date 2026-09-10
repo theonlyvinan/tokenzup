@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/tokenup-mascot-dollar.png.asset.json";
+import logoAsset from "@/assets/tokenup-mascot-dollar.png";
 import vinanAvatar from "@/assets/tokenwhiz-vinan.png.asset.json";
 import srinivasAvatar from "@/assets/tokenwhiz-srinivas.png.asset.json";
 
@@ -54,7 +54,7 @@ function TokenWhiz() {
         <header className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <img
-              src={logoAsset.url}
+              src={logoAsset}
               alt="TokenzUp coin mascot"
               width={36}
               height={36}

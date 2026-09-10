@@ -4,7 +4,7 @@ import { Coins, MessageSquareText, Shapes, ShieldCheck } from "lucide-react";
 import { TRACKS, TRACK_LETTER } from "@/lib/content";
 import { AVATARS } from "@/lib/progress";
 import { useProfile } from "@/hooks/use-profile";
-import logoAsset from "@/assets/tokenup-mascot-dollar.png.asset.json";
+import logoAsset from "@/assets/tokenup-mascot-dollar.png";
 
 const TRACK_ICONS = {
   token_basics: Coins,
@@ -17,7 +17,7 @@ function BrandMark() {
   return (
     <div className="flex items-center gap-2">
       <img
-        src={logoAsset.url}
+        src={logoAsset}
         alt="TokenzUp coin mascot"
         width={36}
         height={36}
