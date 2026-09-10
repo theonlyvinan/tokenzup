@@ -183,7 +183,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
             {DEFS.map((d) => (
               <div
                 key={d.term}
-                className="rounded-2xl border border-border bg-card p-4"
+                className="depth-card rounded-2xl p-4"
               >
                 <p className="font-display text-lg font-semibold">
                   {d.term}
