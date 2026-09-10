@@ -1,0 +1,844 @@
+{
+  "_readme": "Full content bank for Token Broke. Each scenario has: id, track, difficulty (1-3), challenge_type, prompt_text (the scenario shown to the user), type-specific fields, roast_lines (shown on wrong answer, pick randomly to avoid repetition), hype_lines (shown on right answer, pick randomly), and explanation_text (the 'Here's the tea' payoff shown after EITHER outcome, phrased so it works standalone). No XP/points fields — this app has no score layer, just content + reactions.",
+
+  "tracks": [
+    {
+      "track_id": "token_basics",
+      "track_name": "Token Basics",
+      "description": "What a token even is, and why it matters.",
+      "scenarios": [
+        {
+          "id": "tb_01",
+          "difficulty": 1,
+          "challenge_type": "token_guess",
+          "prompt_text": "Which of these uses MORE tokens?",
+          "options": [
+            { "id": "a", "text": "\"cat\"" },
+            { "id": "b", "text": "\"antidisestablishmentarianism\"" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "You picked the 3-letter word over a 28-letter monster. Bold strategy.",
+            "'cat' has more tokens than THAT word? In what universe."
+          ],
+          "hype_lines": [
+            "Yep. Longer, rarer words get chopped into more pieces.",
+            "Correct — you're already thinking in tokens, not letters."
+          ],
+          "explanation_text": "AI models don't read letter by letter or word by word — they read in chunks called tokens. Common short words are usually 1 token. Long or unusual words often get split into multiple tokens, so they cost more even though they're 'one word.'"
+        },
+        {
+          "id": "tb_02",
+          "difficulty": 1,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "True or false: 1 token always equals 1 word.",
+          "options": [
+            { "id": "a", "text": "True" },
+            { "id": "b", "text": "False" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'True'? Someone skipped the lesson and vibed their way to an answer.",
+            "Nope. Tokens and words are not the same thing, no matter how much you want them to be."
+          ],
+          "hype_lines": [
+            "Correct. Tokens ≠ words, and you know it.",
+            "Nailed it — that's the #1 myth to unlearn."
+          ],
+          "explanation_text": "A token is roughly ~4 characters or about ¾ of a word on average, but it varies a lot. Short common words = 1 token. Long words, made-up words, and non-English text often get split into several tokens."
+        },
+        {
+          "id": "tb_03",
+          "difficulty": 1,
+          "challenge_type": "token_guess",
+          "prompt_text": "Roughly how many tokens is this sentence: \"I love pizza on Fridays.\"",
+          "options": [
+            { "id": "a", "text": "About 6-7 tokens" },
+            { "id": "b", "text": "About 20 tokens" },
+            { "id": "c", "text": "1 token (it's one sentence)" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "'1 token because it's one sentence' — that's not how any of this works.",
+            "20 tokens for FIVE words? The AI isn't charging you per vibe."
+          ],
+          "hype_lines": [
+            "Yep, short simple sentences land around there. Good instinct.",
+            "Correct — you're getting a feel for the ratio now."
+          ],
+          "explanation_text": "Short, plain-English sentences usually come out to roughly one token per word (sometimes a bit less), so a 6-word sentence lands around 6-8 tokens. It's not per-sentence and definitely not per-letter."
+        },
+        {
+          "id": "tb_04",
+          "difficulty": 2,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "You're chatting with an AI for a long time in the same conversation without starting a new chat. What happens to token usage?",
+          "options": [
+            { "id": "a", "text": "It stays the same — only your new message counts" },
+            { "id": "b", "text": "It grows — the AI re-reads the whole conversation each time" },
+            { "id": "c", "text": "It resets every 10 messages automatically" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'Only your new message counts' — adorable, but wrong.",
+            "You really thought the AI just forgets the last 45 messages? It doesn't."
+          ],
+          "hype_lines": [
+            "Exactly. Long chats get heavier the longer they go.",
+            "Correct — this is why super long chats can slow down or hit limits."
+          ],
+          "explanation_text": "Most AI chats don't have 'memory' baked in — instead, the whole conversation so far gets resent to the model every time so it has context. That means long conversations use more and more tokens as they go, which is why things can slow down or hit a limit eventually."
+        },
+        {
+          "id": "tb_05",
+          "difficulty": 2,
+          "challenge_type": "token_guess",
+          "prompt_text": "Which costs more tokens to process: pasting in a 5-page essay to get feedback, or asking \"what's 2+2\"?",
+          "options": [
+            { "id": "a", "text": "The 5-page essay" },
+            { "id": "b", "text": "\"what's 2+2\"" },
+            { "id": "c", "text": "They're the same" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "You said a 5-page essay and 'what's 2+2' cost the same. Sir. Ma'am. No.",
+            "Picking 'what's 2+2' as the expensive one is certified clown behavior."
+          ],
+          "hype_lines": [
+            "Obviously — more text in, more tokens used. You get it.",
+            "Correct, and that's exactly why pasting huge documents adds up fast."
+          ],
+          "explanation_text": "Token usage scales with how much text goes in AND comes out. A 5-page essay is thousands of tokens just to read, before the AI even replies. A 4-character math question is basically free in comparison."
+        },
+        {
+          "id": "tb_06",
+          "difficulty": 2,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "You paste a huge chunk of text in Spanish and the same message translated to English. Which one uses more tokens, generally?",
+          "options": [
+            { "id": "a", "text": "The Spanish version, often" },
+            { "id": "b", "text": "The English version, always" },
+            { "id": "c", "text": "Language never affects token count" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "'Language never affects token count' — bro invented a new physics.",
+            "Wrong. Some languages tokenize less efficiently than English, and you guessed against it."
+          ],
+          "hype_lines": [
+            "Correct — some languages split into more tokens per word than English does.",
+            "Yep, tokenization isn't equal across every language."
+          ],
+          "explanation_text": "Most AI tokenizers were trained heavily on English text, so English often tokenizes a bit more efficiently. Other languages, especially ones with different scripts or grammar, can end up using more tokens to say the same thing."
+        },
+        {
+          "id": "tb_07",
+          "difficulty": 1,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "Why do AI apps sometimes say a conversation is \"too long\" and ask you to start a new chat?",
+          "options": [
+            { "id": "a", "text": "The app is just being annoying" },
+            { "id": "b", "text": "The conversation hit the model's token limit (context window)" },
+            { "id": "c", "text": "You typed too many question marks" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'Too many question marks' is not a real limit, I promise.",
+            "Blaming the app for 'being annoying' when really you just maxed out the context window. Classic."
+          ],
+          "hype_lines": [
+            "Exactly — every model has a max token limit it can hold at once.",
+            "Correct. You know your context windows."
+          ],
+          "explanation_text": "Every AI model has a max number of tokens it can 'hold in its head' at once — called the context window. Once a conversation (plus any files/images) goes past that limit, it can't fit anymore, so you get bumped to start fresh."
+        },
+        {
+          "id": "tb_08",
+          "difficulty": 3,
+          "challenge_type": "token_guess",
+          "prompt_text": "You need an AI to read through your entire 60-page group project doc and give feedback on just the intro paragraph. What's the smarter move, token-wise?",
+          "options": [
+            { "id": "a", "text": "Paste the whole 60 pages every time you have a follow-up question" },
+            { "id": "b", "text": "Paste just the intro paragraph plus a sentence of context" },
+            { "id": "c", "text": "There's no difference, tokens don't care" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "Pasting all 60 pages to ask about ONE paragraph is peak inefficiency.",
+            "'Tokens don't care' — they absolutely care, and so does your wallet/limit."
+          ],
+          "hype_lines": [
+            "Exactly — give it only what it needs for the task at hand.",
+            "Correct. Smaller, targeted input = fewer tokens = faster answers."
+          ],
+          "explanation_text": "You don't need to feed an AI more than it needs to do the job. If you only need feedback on one paragraph, paste that paragraph (with a little context) instead of the whole document — it's faster, cheaper, and often gives a sharper answer."
+        },
+        {
+          "id": "tb_09",
+          "difficulty": 2,
+          "challenge_type": "token_guess",
+          "prompt_text": "Which is more token-efficient for the same request?",
+          "options": [
+            { "id": "a", "text": "\"Could you possibly, if it's not too much trouble, maybe help me write a short poem about the ocean?\"" },
+            { "id": "b", "text": "\"Write a short poem about the ocean.\"" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "You picked the paragraph of polite throat-clearing over the direct version. The AI isn't offended by directness.",
+            "All that 'if it's not too much trouble' energy costs tokens for nothing."
+          ],
+          "hype_lines": [
+            "Correct — same result, way fewer tokens.",
+            "Yep. Politeness is nice, but padding isn't required."
+          ],
+          "explanation_text": "AI doesn't need buttering up — extra filler words just cost more tokens without changing the answer. Being direct and clear gets you the same (or better) result for less."
+        },
+        {
+          "id": "tb_10",
+          "difficulty": 1,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "True or false: emojis and punctuation can count as tokens too.",
+          "options": [
+            { "id": "a", "text": "True" },
+            { "id": "b", "text": "False, only letters count" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "'Only letters count' 💀 emojis are not free, my friend.",
+            "Wrong — that comma you added? Yeah, that can be its own token."
+          ],
+          "hype_lines": [
+            "Correct — pretty much everything you type gets tokenized, emojis included.",
+            "Yep, punctuation and emojis aren't exempt."
+          ],
+          "explanation_text": "Tokenizers break down basically all text — letters, punctuation, spaces, and emojis can all become tokens. That's why a message full of emojis can use more tokens than you'd expect."
+        }
+      ]
+    },
+
+    {
+      "track_id": "prompt_engineering",
+      "track_name": "Prompt Engineering 101",
+      "description": "Why some prompts get great answers and some get garbage.",
+      "scenarios": [
+        {
+          "id": "pe_01",
+          "difficulty": 1,
+          "challenge_type": "prompt_duel",
+          "prompt_text": "Your best friend loves skateboarding and horror movies. Their birthday is this week and you have $30. Write a prompt asking an AI to help you find a gift.",
+          "rubric": ["mentions budget", "mentions interests (skate/horror)", "specifies quantity of ideas or format", "gives age or context if relevant"],
+          "example_good_answer": "Suggest 3 birthday gift ideas under $30 for a 14-year-old who's really into skateboarding and horror movies.",
+          "roast_lines": [
+            "\"help me find a gift\" could mean a toothbrush or a yacht. The AI is not psychic.",
+            "You gave it zero details and expected a miracle. That's not how this works, champ."
+          ],
+          "hype_lines": [
+            "THAT'S a prompt. Budget, interests, quantity — the AI has everything it needs.",
+            "Clean. Specific. The AI didn't have to guess a single thing."
+          ],
+          "explanation_text": "The AI doesn't know your friend, your budget, or their taste unless you tell it. A good prompt hands over the details up front: who it's for, what they like, the budget, and how many ideas you want."
+        },
+        {
+          "id": "pe_02",
+          "difficulty": 1,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "What's wrong with this prompt: \"Write something for my project.\"",
+          "options": [
+            { "id": "a", "text": "It's too vague — no topic, format, or length given" },
+            { "id": "b", "text": "Nothing, it's a perfectly clear prompt" },
+            { "id": "c", "text": "It's too long" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "'Perfectly clear'? It doesn't even say what the project IS.",
+            "You said this vague mess is fine. It is not fine."
+          ],
+          "hype_lines": [
+            "Correct — 'something' and 'my project' tell the AI nothing.",
+            "Yep, that prompt is basically a shrug in text form."
+          ],
+          "explanation_text": "\"Write something for my project\" doesn't say what the project is about, what kind of writing is needed, how long it should be, or who it's for. Vague prompts get vague, often useless, answers."
+        },
+        {
+          "id": "pe_03",
+          "difficulty": 2,
+          "challenge_type": "prompt_duel",
+          "prompt_text": "You want an AI to write a caption for an Instagram post of your dog wearing sunglasses. Write a prompt that would get a genuinely good result.",
+          "rubric": ["specifies platform/format (caption, short)", "gives subject detail (dog, sunglasses)", "gives tone (funny, chill, etc.)", "gives length"],
+          "example_good_answer": "Write a short, funny Instagram caption (under 15 words) for a photo of my dog wearing sunglasses, kind of a 'too cool for school' vibe.",
+          "roast_lines": [
+            "\"caption for my dog pic\" — the AI doesn't know the pic. It doesn't know the vibe. It knows nothing.",
+            "No tone, no length, no vibe. You basically asked it to guess your whole personality."
+          ],
+          "hype_lines": [
+            "That's a caption-writing machine's dream prompt. Tone, length, subject — all there.",
+            "Clean prompt. You told it exactly the vibe you wanted."
+          ],
+          "explanation_text": "Good prompts for creative stuff usually include: what the content is for (platform/format), the subject, the tone/vibe you want, and roughly how long. Skip those and you're rolling dice on the result."
+        },
+        {
+          "id": "pe_04",
+          "difficulty": 2,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "What's wrong with this prompt: \"Explain World War 2 but keep it short but also cover everything in detail.\"",
+          "options": [
+            { "id": "a", "text": "It contradicts itself — short AND fully detailed can't both happen" },
+            { "id": "b", "text": "Nothing, that's a totally doable request" },
+            { "id": "c", "text": "It's missing punctuation" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "'Short but also cover everything in detail' — pick a lane.",
+            "You want a haiku and an encyclopedia at the same time. Physically impossible."
+          ],
+          "hype_lines": [
+            "Correct — you caught the contradiction everyone misses.",
+            "Exactly, those two asks fight each other."
+          ],
+          "explanation_text": "Contradictory instructions confuse the AI and it usually just picks one side, giving you a worse result either way. If you want it short, pick a length. If you want full detail, say that instead — you usually can't have max detail AND max brevity."
+        },
+        {
+          "id": "pe_05",
+          "difficulty": 2,
+          "challenge_type": "prompt_duel",
+          "prompt_text": "You want to learn how to write a cover letter but don't know where to start. Instead of just saying \"write me a cover letter,\" write a prompt that breaks the task into steps.",
+          "rubric": ["asks AI to break task into steps or ask clarifying questions first", "provides some context (job/field)", "shows a plan rather than a single vague ask"],
+          "example_good_answer": "I've never written a cover letter before. Can you first ask me 3-4 questions about the job I'm applying for, then use my answers to help me draft it step by step?",
+          "roast_lines": [
+            "You just asked for the finished cover letter with zero info. It's going to be generic mush.",
+            "One giant vague ask instead of breaking it down. Rookie move."
+          ],
+          "hype_lines": [
+            "Smart — you turned a big fuzzy task into a guided step-by-step.",
+            "That's exactly how you use AI as a thinking partner instead of a vending machine."
+          ],
+          "explanation_text": "Big, fuzzy tasks (like 'help me with my whole cover letter') go better when you break them into steps — like asking the AI to gather info first, then draft. It keeps the AI from guessing and keeps you in the loop."
+        },
+        {
+          "id": "pe_06",
+          "difficulty": 3,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "You give an AI an example of the style you want (\"write like this example: ...\") before asking it to write your own paragraph. What's this technique called, in simple terms?",
+          "options": [
+            { "id": "a", "text": "Showing it an example first (a.k.a. few-shot prompting)" },
+            { "id": "b", "text": "Jailbreaking" },
+            { "id": "c", "text": "Token stuffing" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "'Jailbreaking'? That's a whole different (and sketchier) thing. Not this.",
+            "'Token stuffing' isn't a real term you just made up. Nice try though."
+          ],
+          "hype_lines": [
+            "Correct — showing examples is one of the most powerful prompt tricks there is.",
+            "Yep, giving an example basically shows the AI exactly what 'good' looks like."
+          ],
+          "explanation_text": "Giving the AI an example of what you want before asking for your real thing (sometimes called 'few-shot prompting') massively improves results, because you're showing instead of just describing."
+        },
+        {
+          "id": "pe_07",
+          "difficulty": 1,
+          "challenge_type": "prompt_duel",
+          "prompt_text": "You're texting like normal with your friends and want an AI to help translate that energy into a formal email to a teacher asking for an extension. Write the prompt.",
+          "rubric": ["specifies tone (formal/polite)", "specifies recipient (teacher)", "gives reason/context", "specifies it's an email format"],
+          "example_good_answer": "Write a short, polite, formal email to my teacher asking for a 2-day extension on my essay because I was sick. Keep it respectful, not overly dramatic.",
+          "roast_lines": [
+            "You didn't say it needed to be formal OR that it's for a teacher. It might come back sounding like a text to your group chat.",
+            "No tone, no recipient, no reason. The AI is not a mind reader, round 47."
+          ],
+          "hype_lines": [
+            "Perfect — tone, recipient, and reason all locked in.",
+            "That'll come back sounding exactly the way a teacher wants to read it."
+          ],
+          "explanation_text": "Tone matters as much as content. Telling the AI who it's for (a teacher), what tone to use (formal, respectful), and why (the reason for the extension) keeps it from guessing your vibe wrong."
+        },
+        {
+          "id": "pe_08",
+          "difficulty": 2,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "What's the problem with this prompt: \"Make my essay better.\" (with the essay pasted below it)",
+          "options": [
+            { "id": "a", "text": "It's missing what 'better' means — grammar? Structure? Tone? Length?" },
+            { "id": "b", "text": "Nothing, pasting the essay is enough" },
+            { "id": "c", "text": "It's too polite" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "'Better' how? Better vibes? Better font? You gotta be specific.",
+            "Pasting the essay isn't the same as saying what you actually want fixed."
+          ],
+          "hype_lines": [
+            "Exactly — 'better' means something different depending on what you're going for.",
+            "Correct. Specific feedback requests get specific, useful feedback."
+          ],
+          "explanation_text": "\"Better\" is subjective. Do you want grammar fixes, a stronger argument, shorter length, a different tone? Naming what kind of feedback you want gets you a much more useful edit than a vague 'make it better.'"
+        },
+        {
+          "id": "pe_09",
+          "difficulty": 3,
+          "challenge_type": "prompt_duel",
+          "prompt_text": "You want an AI to quiz you on your Spanish vocab for tomorrow's test, one question at a time, waiting for your answer before continuing. Write that prompt.",
+          "rubric": ["specifies interactive/one-at-a-time format", "specifies subject (Spanish vocab)", "gives some structure (wait for answer, give feedback)"],
+          "example_good_answer": "Quiz me on Spanish vocab, one question at a time. Wait for my answer before giving the next question, and tell me if I got it right or wrong with the correct answer.",
+          "roast_lines": [
+            "You just said 'quiz me on Spanish' — it might dump all 20 questions and answers at once. Not what you wanted.",
+            "No mention of 'one at a time' means you're getting an answer key, not a quiz."
+          ],
+          "hype_lines": [
+            "That's exactly how you set up an interactive back-and-forth instead of a wall of text.",
+            "Correct format request — now it'll actually behave like a quiz."
+          ],
+          "explanation_text": "If you want a back-and-forth interaction instead of one big response, you have to say so — 'one question at a time, wait for my answer.' Otherwise the AI defaults to just answering everything in one shot."
+        },
+        {
+          "id": "pe_10",
+          "difficulty": 2,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "Two prompts, same goal (get help studying for a bio test). Which is better?\nA: \"help me study\"\nB: \"Quiz me with 5 multiple choice questions on cell division, based on 9th grade bio level\"",
+          "options": [
+            { "id": "a", "text": "Prompt A" },
+            { "id": "b", "text": "Prompt B" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "You picked 'help me study' with zero context over the one that says exactly what, how, and at what level. Bold, but wrong.",
+            "'help me study' could get you flashcards, a pep talk, or a random fun fact. Not helpful."
+          ],
+          "hype_lines": [
+            "Obviously B — topic, format, quantity, and level, all specified.",
+            "Correct. B tells the AI exactly what kind of help you need."
+          ],
+          "explanation_text": "Prompt B wins because it specifies the topic (cell division), the format (multiple choice), the quantity (5 questions), and the level (9th grade) — nothing left to guess."
+        }
+      ]
+    },
+
+    {
+      "track_id": "model_selection",
+      "track_name": "Model Selection",
+      "description": "Picking the right tool for the job — fast vs. deep, text vs. image vs. code.",
+      "scenarios": [
+        {
+          "id": "ms_01",
+          "difficulty": 1,
+          "challenge_type": "model_match",
+          "prompt_text": "You need a quick answer to \"what year did the Titanic sink?\" What kind of AI tool fits best?",
+          "options": [
+            { "id": "a", "text": "A fast, everyday chat assistant" },
+            { "id": "b", "text": "A slow, deep-reasoning model built for complex research" },
+            { "id": "c", "text": "An image generator" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "You brought a research supercomputer to answer a one-line trivia question. Overkill much?",
+            "An image generator for a date question? It's going to draw you a boat, not an answer."
+          ],
+          "hype_lines": [
+            "Exactly — quick factual questions don't need heavy horsepower.",
+            "Correct. Use the fast tool for fast questions."
+          ],
+          "explanation_text": "For quick, simple factual questions, a fast everyday assistant is the right call — it's quicker and there's no need to burn extra time/resources on a heavy-duty model built for complex, multi-step reasoning."
+        },
+        {
+          "id": "ms_02",
+          "difficulty": 2,
+          "challenge_type": "model_match",
+          "prompt_text": "You need to summarize a 40-page PDF of dense history notes before tomorrow's quiz. What fits best?",
+          "options": [
+            { "id": "a", "text": "A fast assistant with a short memory/context limit" },
+            { "id": "b", "text": "A model built to handle long documents and deep context" },
+            { "id": "c", "text": "An image generator" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "A short-context model is going to choke on 40 pages and forget page 3 by page 20.",
+            "An image generator can't read your PDF, it can only draw stuff."
+          ],
+          "hype_lines": [
+            "Correct — long documents need a model that can actually hold that much info at once.",
+            "Yep, this is exactly what long-context models are built for."
+          ],
+          "explanation_text": "Long, dense documents need a model with a big enough context window to actually hold the whole thing in view — otherwise it loses track of earlier pages. Models designed for long documents handle this far better than lightweight, short-context tools."
+        },
+        {
+          "id": "ms_03",
+          "difficulty": 1,
+          "challenge_type": "model_match",
+          "prompt_text": "You want a poster image for your school club with cartoon-style art. What tool fits?",
+          "options": [
+            { "id": "a", "text": "A text-based chat assistant" },
+            { "id": "b", "text": "An image generator" },
+            { "id": "c", "text": "A code helper" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "A code helper is going to write you a Python script, not a poster. Not the vibe.",
+            "A text chatbot can describe a cartoon poster in words. It cannot draw you one."
+          ],
+          "hype_lines": [
+            "Obviously — visual tasks need a visual tool.",
+            "Correct, straight to the point."
+          ],
+          "explanation_text": "Text-based chat models are great with words, but they don't generate images. For visual output like posters or art, you need a model specifically built for image generation."
+        },
+        {
+          "id": "ms_04",
+          "difficulty": 2,
+          "challenge_type": "model_match",
+          "prompt_text": "Your code has a bug and you need help figuring out what's wrong with your Python script. Best fit?",
+          "options": [
+            { "id": "a", "text": "An image generator" },
+            { "id": "b", "text": "A model strong at code / logic tasks" },
+            { "id": "c", "text": "A model designed mainly for casual conversation" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "You brought an image generator to fix a bug. It will draw you a very nice picture of a broken laptop, and that's it.",
+            "'Casual conversation' model for debugging code is like asking your chill friend to do your taxes."
+          ],
+          "hype_lines": [
+            "Exactly — some models are specifically strong with code and logic.",
+            "Correct, you matched the task to a model built for it."
+          ],
+          "explanation_text": "Different models have different strengths — some are tuned more for coding and logical/step-by-step tasks, which makes them much better at spotting bugs and reasoning through code than a general chit-chat–focused model."
+        },
+        {
+          "id": "ms_05",
+          "difficulty": 2,
+          "challenge_type": "model_match",
+          "prompt_text": "You need to plan out a step-by-step study schedule that balances 5 classes, 2 sports practices, and a part-time job over 3 weeks. Best fit?",
+          "options": [
+            { "id": "a", "text": "A fast assistant meant for quick one-liners" },
+            { "id": "b", "text": "A model built for deeper multi-step reasoning/planning" },
+            { "id": "c", "text": "An image generator" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "That's a multi-variable puzzle, not a one-liner. The quick-answer tool is going to half-ask it.",
+            "An image generator will make you a pretty calendar graphic with zero actual logic behind it."
+          ],
+          "hype_lines": [
+            "Correct — juggling multiple constraints is exactly what deeper reasoning models are for.",
+            "Yep, complex multi-part planning deserves the model that can actually think it through."
+          ],
+          "explanation_text": "Tasks with lots of moving parts and constraints (multiple classes, activities, deadlines) benefit from a model built for deeper, multi-step reasoning rather than a lightweight tool optimized for speed on simple asks."
+        },
+        {
+          "id": "ms_06",
+          "difficulty": 1,
+          "challenge_type": "model_match",
+          "prompt_text": "You just want to chat casually about your weekend plans and get quick opinions on movie ideas. Best fit?",
+          "options": [
+            { "id": "a", "text": "A fast, everyday chat assistant" },
+            { "id": "b", "text": "The heaviest, slowest deep-reasoning model available" },
+            { "id": "c", "text": "A code helper" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "You brought the heaviest, slowest model to talk about what movie to watch. That's like using a bulldozer to plant a flower.",
+            "A code helper does not have movie opinions. It has bugs to fix."
+          ],
+          "hype_lines": [
+            "Exactly — casual chat doesn't need the biggest engine in the garage.",
+            "Correct, matched the vibe to the tool."
+          ],
+          "explanation_text": "For light, casual conversation, a fast everyday assistant is the right fit — it's quicker and there's no benefit to using a heavier model built for complex tasks."
+        },
+        {
+          "id": "ms_07",
+          "difficulty": 3,
+          "challenge_type": "model_match",
+          "prompt_text": "You need to compare 6 different long research articles and write an analysis pulling connections between them. Best fit?",
+          "options": [
+            { "id": "a", "text": "A fast, lightweight assistant with a small context window" },
+            { "id": "b", "text": "A model with a large context window and strong reasoning" },
+            { "id": "c", "text": "An image generator" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "6 long articles is not a job for the 'small context window' tool. It'll forget article 1 by article 4.",
+            "Image generators don't read research articles, they draw pictures of cats."
+          ],
+          "hype_lines": [
+            "Correct — this needs both a big context window AND real reasoning power.",
+            "Exactly the right call for a heavy analysis task."
+          ],
+          "explanation_text": "Comparing multiple long sources and finding connections between them needs a model that can hold a lot of text in context at once AND reason across it — a job for a large-context, strong-reasoning model, not a lightweight quick-chat tool."
+        },
+        {
+          "id": "ms_08",
+          "difficulty": 1,
+          "challenge_type": "model_match",
+          "prompt_text": "You need to quickly fix grammar in one paragraph for a text you're about to send. Best fit?",
+          "options": [
+            { "id": "a", "text": "A fast, everyday assistant" },
+            { "id": "b", "text": "The most powerful, slowest deep-reasoning model available" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "You called in the heavyweight champion to fix a comma. It's overkill and it's slower for no reason.",
+            "This is a light task. You picked the tool built for the hardest problems on earth."
+          ],
+          "hype_lines": [
+            "Exactly — light task, light (fast) tool. Efficient thinking.",
+            "Correct, no need to overpower a simple fix."
+          ],
+          "explanation_text": "For small, simple edits, a fast everyday assistant does the job just as well as a heavier model — often faster — so there's no real benefit to reaching for the most powerful option every time."
+        },
+        {
+          "id": "ms_09",
+          "difficulty": 2,
+          "challenge_type": "model_match",
+          "prompt_text": "You want to generate a mockup image of an app screen you're designing for a class project. Best fit?",
+          "options": [
+            { "id": "a", "text": "A text-only chat assistant" },
+            { "id": "b", "text": "An image generator" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "A text-only assistant can describe your app screen in words. That's not a mockup, that's a paragraph.",
+            "You need pixels, not a description of pixels."
+          ],
+          "hype_lines": [
+            "Correct — visual mockups need a tool that actually produces images.",
+            "Yep, straightforward match."
+          ],
+          "explanation_text": "If the deliverable is an actual image (like a mockup), you need a model built to generate images — a text-only chat model can only describe what a mockup might look like in words, not produce the visual itself."
+        },
+        {
+          "id": "ms_10",
+          "difficulty": 3,
+          "challenge_type": "model_match",
+          "prompt_text": "You need to solve a multi-step algebra word problem AND show your work clearly for partial credit. Best fit?",
+          "options": [
+            { "id": "a", "text": "A model built for careful step-by-step reasoning" },
+            { "id": "b", "text": "An image generator" },
+            { "id": "c", "text": "Any random chatbot, they're all identical" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "'They're all identical' — respectfully, no. Different models have different strengths.",
+            "An image generator will draw you a nice picture of a math problem. It will not solve it."
+          ],
+          "hype_lines": [
+            "Correct — step-by-step math needs a model that's actually good at structured reasoning.",
+            "Exactly right, you matched task to strength."
+          ],
+          "explanation_text": "Not all models are the same — some are noticeably better at careful, step-by-step logical reasoning (like showing full work on a math problem), which matters a lot for tasks where the process is graded, not just the final answer."
+        }
+      ]
+    },
+
+    {
+      "track_id": "ai_literacy_safety",
+      "track_name": "AI Literacy & Safety",
+      "description": "Using AI smart, not blindly.",
+      "scenarios": [
+        {
+          "id": "as_01",
+          "difficulty": 1,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "An AI confidently tells you a historical date that sounds a little off. What should you do?",
+          "options": [
+            { "id": "a", "text": "Trust it completely, it's an AI, it can't be wrong" },
+            { "id": "b", "text": "Quickly double-check it with another source" },
+            { "id": "c", "text": "Assume it's lying on purpose" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'It's an AI, it can't be wrong' is exactly the kind of thinking that gets people a bad grade on a history quiz.",
+            "It's not lying on purpose — it's just confidently guessing sometimes. Different problem, same fix: double-check."
+          ],
+          "hype_lines": [
+            "Exactly — confident-sounding isn't the same as correct.",
+            "Correct. Quick fact-check habit = smart AI user."
+          ],
+          "explanation_text": "AI can sound very confident while still being wrong — this is sometimes called a 'hallucination.' For anything that actually matters (grades, facts, health, money), a quick double-check with another source is always worth it."
+        },
+        {
+          "id": "as_02",
+          "difficulty": 1,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "You're asking an AI for help logging into your school account and it's not working. What should you NOT do?",
+          "options": [
+            { "id": "a", "text": "Type your actual password into the chat to 'show' the AI" },
+            { "id": "b", "text": "Describe the error message you're seeing" },
+            { "id": "c", "text": "Ask it general troubleshooting steps" }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "You typed your actual password into a chat box. That's a hard no.",
+            "The AI does not need your real password to help you troubleshoot a login screen."
+          ],
+          "hype_lines": [
+            "Correct — never paste real passwords, ever, anywhere, including here.",
+            "Exactly right, that instinct will save you real problems later."
+          ],
+          "explanation_text": "Never paste real passwords, card numbers, or other sensitive personal info into any AI chat (or anywhere online you don't fully trust). Describe the problem (the error message, what step it fails on) instead — that's all that's actually needed to get help."
+        },
+        {
+          "id": "as_03",
+          "difficulty": 2,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "You want AI help with a personal situation involving a friend, so you paste their full name, address, and details about their family into the prompt. Is this a good idea?",
+          "options": [
+            { "id": "a", "text": "Yes, more detail is always better" },
+            { "id": "b", "text": "No — you don't need someone else's private info to get useful advice" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'More detail is always better' is how you accidentally leak your friend's address into an AI chat log. Not it.",
+            "Your friend did not consent to their home address going into your chat history."
+          ],
+          "hype_lines": [
+            "Correct — you can get great advice without exposing someone else's private info.",
+            "Exactly. Protecting other people's privacy matters too, not just yours."
+          ],
+          "explanation_text": "You almost never need someone else's real name, address, or private details to get useful advice from an AI — describing the situation in general terms works just as well and protects your friend's privacy."
+        },
+        {
+          "id": "as_04",
+          "difficulty": 2,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "An AI gives you 3 'sources' for a claim in your essay, but you can't find any of them when you search. What's likely happening?",
+          "options": [
+            { "id": "a", "text": "The sources are secret and hidden from search engines" },
+            { "id": "b", "text": "The AI may have made up sources that sound real but aren't" },
+            { "id": "c", "text": "Your internet is broken" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'Secret sources hidden from search engines' is not a thing. That's not how the internet works.",
+            "Blaming your wifi instead of the actual fake citations. Interesting choice."
+          ],
+          "hype_lines": [
+            "Correct — AI can confidently invent fake-sounding sources. Always verify citations.",
+            "Exactly, you caught a real and common AI mistake."
+          ],
+          "explanation_text": "AI models can generate citations or sources that sound completely real but don't actually exist — this is a known weak spot. Always verify any source an AI gives you before putting it in something that matters, like an essay."
+        },
+        {
+          "id": "as_05",
+          "difficulty": 1,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "Which is the healthier way to use AI for homework?",
+          "options": [
+            { "id": "a", "text": "Ask it to write the whole essay so you can copy-paste it in" },
+            { "id": "b", "text": "Ask it to explain a concept you're stuck on, then write your own answer" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "Copy-pasting a whole AI essay isn't 'using a tool,' that's just outsourcing your brain.",
+            "That's not learning, that's a very elaborate way to not learn."
+          ],
+          "hype_lines": [
+            "Exactly — use it to understand, not to skip the thinking.",
+            "Correct, that's the difference between a tool and a crutch."
+          ],
+          "explanation_text": "AI is most useful as a thinking partner — explaining things you're stuck on, checking your logic, giving feedback — rather than a machine that does the entire assignment for you. Besides being risky (schools can often tell), it also means you don't actually learn the material."
+        },
+        {
+          "id": "as_06",
+          "difficulty": 2,
+          "challenge_type": "model_match",
+          "prompt_text": "You're using AI to help understand a medical symptom you're worried about. What's the smartest approach?",
+          "options": [
+            { "id": "a", "text": "Fully trust whatever the AI says and stop worrying" },
+            { "id": "b", "text": "Use it to understand general info, but talk to an actual doctor or trusted adult about your specific situation" },
+            { "id": "c", "text": "Ignore it completely, AI knows nothing about health" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'Fully trust it and stop worrying' about a medical symptom is a genuinely risky move.",
+            "'AI knows nothing about health' — it can explain general concepts fine, that's not the issue here."
+          ],
+          "hype_lines": [
+            "Exactly — general understanding from AI, real decisions from real humans.",
+            "Correct, that's the responsible way to use it for anything health-related."
+          ],
+          "explanation_text": "AI can help explain general health concepts in simple terms, but it can't examine you, know your full history, or replace an actual doctor. For anything about your specific body/health, always loop in a real doctor or trusted adult."
+        },
+        {
+          "id": "as_07",
+          "difficulty": 1,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "An AI gives you an answer with total confidence, no hesitation, no 'maybe.' Does that guarantee it's correct?",
+          "options": [
+            { "id": "a", "text": "Yes, confidence means correctness" },
+            { "id": "b", "text": "No, AI can sound confident even when it's wrong" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'Confidence means correctness' — bro that's not even true for humans, let alone AI.",
+            "Confidently wrong is a whole genre of AI answer. You fell for the tone, not the facts."
+          ],
+          "hype_lines": [
+            "Correct — tone is not proof. Good instinct to separate the two.",
+            "Exactly, that's a genuinely important habit to have."
+          ],
+          "explanation_text": "AI models don't have a built-in 'I'm not sure' filter the way people sometimes do — they can state incorrect info in the exact same confident tone as correct info. Always separate how something is said from whether it's actually true."
+        },
+        {
+          "id": "as_08",
+          "difficulty": 2,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "You screenshot a group chat (with your friends' full names and messages visible) and paste it into an AI to get advice on a drama situation. What's the concern?",
+          "options": [
+            { "id": "a", "text": "None, it's just for advice" },
+            { "id": "b", "text": "You're sharing your friends' private messages/names without their knowledge" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'None, it's just for advice' — your friends didn't sign up to have their names in some AI chat log.",
+            "You can absolutely still get advice without exposing your friends' actual messages and names."
+          ],
+          "hype_lines": [
+            "Correct — you can describe the situation without dragging in other people's private info.",
+            "Exactly, good call protecting your friends' privacy too."
+          ],
+          "explanation_text": "You can usually get just as good advice by describing a situation in general terms ('a friend said something that hurt my feelings') instead of pasting real names and screenshots — protecting other people's privacy, not just your own."
+        },
+        {
+          "id": "as_09",
+          "difficulty": 3,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "You need to make an important decision (like which classes to take next year) and an AI gives you a clear recommendation. What's the smart move?",
+          "options": [
+            { "id": "a", "text": "Follow it exactly, no questions asked" },
+            { "id": "b", "text": "Treat it as one useful input, and also talk to a counselor/parent who knows your actual situation" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'No questions asked' for a decision that affects your whole year? Bold and a little reckless.",
+            "The AI doesn't know your grades, your goals, or your school's specific rules. A counselor does."
+          ],
+          "hype_lines": [
+            "Exactly — use AI as one input among several, not the final word on big decisions.",
+            "Correct, that's real critical thinking right there."
+          ],
+          "explanation_text": "AI can be a genuinely useful starting point for big decisions, but it doesn't know your full situation, your school's specific requirements, or you personally. Treat its advice as one input, and check it against people who actually know your context."
+        },
+        {
+          "id": "as_10",
+          "difficulty": 1,
+          "challenge_type": "spot_flaw",
+          "prompt_text": "Is an AI chatbot the same thing as a real friend who understands you?",
+          "options": [
+            { "id": "a", "text": "Yes, basically the same" },
+            { "id": "b", "text": "No — it's a helpful tool, but it isn't a person and doesn't actually know you" }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "'Basically the same as a real friend' is a wild take. It doesn't know you, it's predicting text.",
+            "A chatbot didn't go through middle school with you. Big difference."
+          ],
+          "hype_lines": [
+            "Correct — useful tool, not a replacement for real relationships.",
+            "Exactly right, healthy way to think about it."
+          ],
+          "explanation_text": "AI can be a genuinely helpful tool for information, brainstorming, and even venting — but it's not a person, doesn't have real memories of you across time (usually), and isn't a substitute for real friendships or support from actual people in your life."
+        }
+      ]
+    }
+  ]
+}
