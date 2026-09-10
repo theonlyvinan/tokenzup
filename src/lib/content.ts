@@ -81,5 +81,5 @@ export function pickLine(lines: string[], seed: string): string {
   if (lines.length === 0) return "";
   let h = 0;
   for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) | 0;
-  return lines[Math.abs(h + Date.now()) % lines.length];
+  return lines[Math.abs(h + Date.now()) % lines.length] ?? lines[0]!;
 }
