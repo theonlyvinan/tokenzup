@@ -11,3 +11,8 @@
 - [x] Change completed track progress segments to gray
 - [x] Refine the mascot with a white face panel and black eye details
 - [x] Add teen-safe AI safety questions about depression, loneliness, exclusion, and getting human help
+- [x] Add TokenWhiz creator page with goofy coin-mascot avatars
+- [x] Add token calculator to Token Basics
+- [x] Refine wrong-answer feedback with roasts
+- [x] Update Vinan avatar to red/white with $-sign eyes
+- [x] Refine app icon: thinner red circle, slimmer visible $ symbol
