@@ -7,3 +7,7 @@
 - [x] Recolor the coin mascot in a red/white/black cartoon style
 - [x] Soften the track progress bars with a light red empty state
 - [x] Add the new explainer prompt lines
+- [x] Improve Model Match around model effort, token cost, and prompting
+- [x] Change completed track progress segments to gray
+- [x] Refine the mascot with a white face panel and black eye details
+- [x] Add teen-safe AI safety questions about depression, loneliness, exclusion, and getting human help
