@@ -164,7 +164,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
     if (page !== 0) return;
     const timer = window.setInterval(
       () => setDemo((current) => (current + 1) % TOKEN_DEMOS.length),
-      3200,
+      5500,
     );
     return () => window.clearInterval(timer);
   }, [page]);

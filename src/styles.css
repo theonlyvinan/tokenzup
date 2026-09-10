@@ -209,8 +209,8 @@
     opacity: 0;
     transform: translateY(6px);
   }
-  18%,
-  82% {
+  14%,
+  86% {
     opacity: 1;
     transform: translateY(0);
   }
@@ -221,18 +221,18 @@
 
 @keyframes tb-token-piece {
   0%,
-  20% {
+  28% {
     opacity: 0;
     transform: translateY(-14px) scale(0.6) rotate(-12deg);
   }
-  52% {
+  58% {
     opacity: 1;
     transform: translateY(3px) scale(1.12) rotate(6deg);
   }
-  66% {
+  74% {
     transform: translateY(-2px) scale(0.97) rotate(-3deg);
   }
-  80%,
+  88%,
   100% {
     opacity: 1;
     transform: translateY(0) scale(1) rotate(0);
@@ -251,11 +251,11 @@
 
 @keyframes tb-token-count {
   0%,
-  55% {
+  62% {
     opacity: 0;
     transform: scale(0.7);
   }
-  72% {
+  80% {
     opacity: 1;
     transform: scale(1.12);
   }
@@ -299,15 +299,15 @@
 }
 
 @utility animate-token-sentence {
-  animation: tb-token-sentence 3.2s ease both;
+  animation: tb-token-sentence 5s ease both;
 }
 
 @utility animate-token-cut {
-  animation: tb-token-cut 0.8s ease-in-out infinite;
+  animation: tb-token-cut 1.2s ease-in-out infinite;
 }
 
 @utility animate-token-count {
-  animation: tb-token-count 1.5s ease both;
+  animation: tb-token-count 2.5s ease both;
 }
 
 @utility animate-token-meter {
@@ -316,23 +316,23 @@
 }
 
 .token-piece {
-  animation: tb-token-piece 1.15s ease both;
+  animation: tb-token-piece 2s ease both;
 }
 
 .token-piece-2 {
-  animation-delay: 0.12s;
+  animation-delay: 0.22s;
 }
 
 .token-piece-3 {
-  animation-delay: 0.24s;
+  animation-delay: 0.44s;
 }
 
 .token-piece-4 {
-  animation-delay: 0.36s;
+  animation-delay: 0.66s;
 }
 
 .token-piece-5 {
-  animation-delay: 0.48s;
+  animation-delay: 0.88s;
 }
 
 @media (prefers-reduced-motion: reduce) {
