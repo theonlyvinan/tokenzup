@@ -1,5 +1,5 @@
 # Roadmap
 
-- [ ] Split explainer into two pages (definitions / why tokens matter) — verify
-- [ ] Rename app "Token Broke" → "TokeUp" everywhere (UI text, metadata, titles)
-- [ ] Generate cute dollar logo; use as header mark + favicon (update __root head links, remove favicon.ico)
+- [x] Split explainer into two pages (definitions / why tokens matter)
+- [x] Rename app to TokenUp everywhere
+- [x] Cute dollar-coin logo (red/white/black, no green) as header mark + favicon
