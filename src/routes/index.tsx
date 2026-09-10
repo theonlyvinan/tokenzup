@@ -178,10 +178,10 @@ function TokenExplainer() {
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-        <ImpactMeter icon="⚡" label="Faster" fill="w-1/3" />
-        <ImpactMeter icon="◉" label="Cheaper" fill="w-1/2" />
-        <ImpactMeter icon="🧠" label="Remembers" fill="w-2/3" />
+      <div className="mt-5 space-y-2">
+        <ImpactCard icon="⚡" heading="Runs faster" body="Short, clear prompts need less processing." fill="w-1/3" />
+        <ImpactCard icon="◉" heading="Costs less" body="AI apps charge by token count." fill="w-1/2" />
+        <ImpactCard icon="🧠" heading="Remembers more" body="A model can only hold so many tokens at once." fill="w-2/3" />
       </div>
       <p className="mt-4 text-center text-sm font-semibold text-foreground/80">
         Fewer, clearer tokens = a better answer.
@@ -198,12 +198,15 @@ function TokenExplainer() {
   );
 }
 
-function ImpactMeter({ icon, label, fill }: { icon: string; label: string; fill: string }) {
+function ImpactCard({ icon, heading, body, fill }: { icon: string; heading: string; body: string; fill: string }) {
   return (
-    <div className="rounded-xl border border-border bg-card px-2 py-3">
-      <span className="text-lg" aria-hidden="true">{icon}</span>
-      <p className="mt-1 text-xs font-semibold">{label}</p>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-foreground/10">
+    <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-3">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-lg" aria-hidden="true">{icon}</span>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold">{heading}</p>
+        <p className="text-xs text-muted-foreground">{body}</p>
+      </div>
+      <div className="h-8 w-1.5 shrink-0 overflow-hidden rounded-full bg-foreground/10">
         <div className={`h-full ${fill} animate-token-meter rounded-full bg-primary`} />
       </div>
     </div>
