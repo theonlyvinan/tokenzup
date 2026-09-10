@@ -440,6 +440,18 @@ function TrackMap() {
               </div>
             );
           })}
+
+          <Link
+            to="/tokenwhiz"
+            className="block rounded-2xl border border-border bg-card px-4 py-3 text-center transition-transform active:scale-[0.98]"
+          >
+            <p className="font-display text-sm font-semibold">
+              🪙 Made by <span className="text-primary">TokenWhiz</span>
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Meet the two creators behind TokenUp →
+            </p>
+          </Link>
         </div>
       </div>
     </div>
