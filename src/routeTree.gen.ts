@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalculatorRouteImport } from './routes/calculator'
+import { Route as TokenwhizRouteImport } from './routes/tokenwhiz'
 import { Route as LessonTrackIdRouteImport } from './routes/lesson.$trackId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const CalculatorRoute = CalculatorRouteImport.update({
   path: '/calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TokenwhizRoute = TokenwhizRouteImport.update({
+  id: '/tokenwhiz',
+  path: '/tokenwhiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LessonTrackIdRoute = LessonTrackIdRouteImport.update({
   id: '/lesson/$trackId',
   path: '/lesson/$trackId',
@@ -32,30 +38,34 @@ const LessonTrackIdRoute = LessonTrackIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
+  '/tokenwhiz': typeof TokenwhizRoute
   '/lesson/$trackId': typeof LessonTrackIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
+  '/tokenwhiz': typeof TokenwhizRoute
   '/lesson/$trackId': typeof LessonTrackIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
+  '/tokenwhiz': typeof TokenwhizRoute
   '/lesson/$trackId': typeof LessonTrackIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/calculator' | '/lesson/$trackId'
+  fullPaths: '/' | '/calculator' | '/tokenwhiz' | '/lesson/$trackId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/calculator' | '/lesson/$trackId'
-  id: '__root__' | '/' | '/calculator' | '/lesson/$trackId'
+  to: '/' | '/calculator' | '/tokenwhiz' | '/lesson/$trackId'
+  id: '__root__' | '/' | '/calculator' | '/tokenwhiz' | '/lesson/$trackId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalculatorRoute: typeof CalculatorRoute
+  TokenwhizRoute: typeof TokenwhizRoute
   LessonTrackIdRoute: typeof LessonTrackIdRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tokenwhiz': {
+      id: '/tokenwhiz'
+      path: '/tokenwhiz'
+      fullPath: '/tokenwhiz'
+      preLoaderRoute: typeof TokenwhizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lesson/$trackId': {
       id: '/lesson/$trackId'
       path: '/lesson/$trackId'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalculatorRoute: CalculatorRoute,
+  TokenwhizRoute: TokenwhizRoute,
   LessonTrackIdRoute: LessonTrackIdRoute,
 }
 export const routeTree = rootRouteImport
