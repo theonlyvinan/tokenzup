@@ -129,7 +129,7 @@ function Lesson() {
           >
             ←
           </Link>
-          <div className="mx-3 flex flex-1 items-center justify-center gap-1.5">
+          <div className="mx-2 flex min-w-0 flex-1 flex-wrap items-center justify-center gap-1.5">
             {track.scenarios.map((s, idx) => {
               const state = idx < i ? "done" : idx === i ? "current" : "todo";
               return (
