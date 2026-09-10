@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TRACKS, TRACK_EMOJI, TRACK_LETTER } from "@/lib/content";
 import { AVATARS } from "@/lib/progress";
 import { useProfile } from "@/hooks/use-profile";
@@ -90,37 +90,121 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
             </button>
           </div>
         ) : (
-          <div className="mt-10 flex flex-1 flex-col">
-            <span className="w-fit rounded-full bg-cyan/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan ring-1 ring-cyan/30">
-              15-second explainer
-            </span>
-            <h1 className="mt-4 font-display text-3xl font-semibold leading-tight">
-              AI doesn't read words. It reads tokens.
-            </h1>
-            <div className="mt-5 space-y-3 text-sm leading-relaxed text-foreground/80">
-              <p className="glass rounded-2xl p-4">
-                A <strong>token</strong> is a chunk of text — about 4 characters,
-                or ¾ of a word. "cat" is one token. "antidisestablishmentarianism"
-                is a bunch of them.
-              </p>
-              <p className="glass rounded-2xl p-4">
-                Every word you send and every word it replies with costs tokens.
-                More tokens = slower, pricier, and the AI can start forgetting the
-                start of a long chat.
-              </p>
-              <p className="glass rounded-2xl p-4">
-                That's the whole game: say more with less, and pick the right tool
-                for the job.
-              </p>
-            </div>
+          <div className="mt-8 flex flex-1 flex-col">
+            <TokenExplainer />
             <button
               onClick={() => onPick(avatar)}
-              className="mt-auto w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
+              className="mt-6 w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground"
             >
               Let's go
             </button>
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+const TOKEN_DEMOS = [
+  {
+    sentence: "Make me a study plan",
+    tokens: ["Make", " me", " a", " study", " plan"],
+  },
+  {
+    sentence: "Unbelievable!",
+    tokens: ["Un", "believ", "able", "!"],
+  },
+];
+
+function TokenExplainer() {
+  const [demo, setDemo] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(
+      () => setDemo((current) => (current + 1) % TOKEN_DEMOS.length),
+      3200,
+    );
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const current = TOKEN_DEMOS[demo] ?? TOKEN_DEMOS[0];
+
+  return (
+    <section aria-labelledby="token-explainer-title">
+      <span className="w-fit rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary ring-1 ring-primary/20">
+        15-second explainer
+      </span>
+      <h1
+        id="token-explainer-title"
+        className="mt-4 font-display text-3xl font-semibold leading-tight"
+      >
+        AI sees chunks, not words.
+      </h1>
+
+      <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="border-b border-border bg-muted/60 px-4 py-3">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            You type
+          </p>
+          <p key={`sentence-${demo}`} className="mt-1 animate-token-sentence font-display text-lg font-semibold">
+            “{current?.sentence}”
+          </p>
+        </div>
+
+        <div className="relative px-4 py-5">
+          <div className="mx-auto flex w-fit flex-col items-center text-primary" aria-hidden="true">
+            <span className="animate-token-cut text-xl">✂</span>
+            <span className="h-4 w-px bg-primary/30" />
+          </div>
+          <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            AI splits it into tokens
+          </p>
+          <div key={`tokens-${demo}`} className="flex min-h-12 flex-wrap justify-center gap-2">
+            {current?.tokens.map((token, index) => (
+              <span
+                key={`${token}-${index}`}
+                className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 font-mono text-sm font-bold text-primary`}
+              >
+                {token.replace(/^ /, "·")}
+              </span>
+            ))}
+          </div>
+          <div key={`count-${demo}`} className="mt-4 flex items-center justify-center gap-2 animate-token-count">
+            <span className="grid size-7 place-items-center rounded-full bg-primary font-display text-sm font-bold text-primary-foreground">
+              {current?.tokens.length}
+            </span>
+            <span className="text-sm font-semibold">tokens</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+        <ImpactMeter icon="⚡" label="Faster" fill="w-1/3" />
+        <ImpactMeter icon="◉" label="Cheaper" fill="w-1/2" />
+        <ImpactMeter icon="🧠" label="Remembers" fill="w-2/3" />
+      </div>
+      <p className="mt-4 text-center text-sm font-semibold text-foreground/80">
+        Fewer, clearer tokens = a better answer.
+      </p>
+      <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
+        {TOKEN_DEMOS.map((item, index) => (
+          <span
+            key={item.sentence}
+            className={`h-1.5 rounded-full transition-all duration-300 ${index === demo ? "w-6 bg-primary" : "w-1.5 bg-foreground/15"}`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ImpactMeter({ icon, label, fill }: { icon: string; label: string; fill: string }) {
+  return (
+    <div className="rounded-xl border border-border bg-card px-2 py-3">
+      <span className="text-lg" aria-hidden="true">{icon}</span>
+      <p className="mt-1 text-xs font-semibold">{label}</p>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-foreground/10">
+        <div className={`h-full ${fill} animate-token-meter rounded-full bg-primary`} />
       </div>
     </div>
   );
