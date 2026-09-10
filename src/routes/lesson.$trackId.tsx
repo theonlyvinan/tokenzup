@@ -192,7 +192,7 @@ function Lesson() {
       </div>
 
       {!result && (
-        <div className="fixed inset-x-0 bottom-4 z-10">
+        <div className="fixed inset-x-0 bottom-10 z-10">
           <div className="mx-auto w-full max-w-[440px] p-4">
             <button
               onClick={submit}
@@ -268,7 +268,7 @@ function FeedbackSheet({
 }) {
   const good = result.correct;
   return (
-    <div className="fixed inset-x-0 bottom-4 z-20">
+    <div className="fixed inset-x-0 bottom-10 z-20">
       <div className="mx-auto w-full max-w-[440px]">
         <div
           className={`glass-strong rounded-t-[28px] p-5 pb-7 ${good ? "animate-sheet" : "animate-shake"}`}
