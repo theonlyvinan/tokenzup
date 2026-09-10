@@ -127,13 +127,11 @@ const TOKEN_DEMOS = [
 
 const DEFS = [
   {
-    emoji: "💬",
     term: "Prompt",
     tag: "what you type",
     def: "The message you send the AI to tell it what you want.",
   },
   {
-    emoji: "🧩",
     term: "Token",
     tag: "what the AI reads",
     def: "A small chunk of your prompt — sometimes a word, sometimes just part of one.",
@@ -178,13 +176,7 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                 key={d.term}
                 className="rounded-2xl border border-border bg-card p-4"
               >
-                <span
-                  className="grid size-9 place-items-center rounded-full bg-foreground/5 text-lg"
-                  aria-hidden="true"
-                >
-                  {d.emoji}
-                </span>
-                <p className="mt-3 font-display text-lg font-semibold">
+                <p className="font-display text-lg font-semibold">
                   {d.term}
                 </p>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
