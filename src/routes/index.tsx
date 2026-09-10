@@ -181,35 +181,35 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
           </div>
 
           {/* The token-breaking animation lives entirely inside this card. */}
-          <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-            <div className="border-b border-border bg-muted/60 px-4 py-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="mt-5 flex-1 overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:mt-6">
+            <div className="border-b border-border bg-muted/60 px-4 py-3 lg:px-6 lg:py-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground lg:text-xs">
                 Your prompt
               </p>
               <p
                 key={`sentence-${demo}`}
-                className="mt-1 animate-token-sentence font-display text-base font-semibold"
+                className="mt-1 animate-token-sentence font-display text-base font-semibold lg:text-xl"
               >
                 “{current?.sentence}”
               </p>
             </div>
 
-            <div className="relative px-4 py-5">
+            <div className="relative flex flex-col justify-center px-4 py-6 lg:px-6 lg:py-8">
               <div
                 className="mx-auto flex w-fit flex-col items-center text-primary"
                 aria-hidden="true"
               >
-                <span className="animate-token-cut text-lg">✂</span>
-                <span className="h-3 w-px bg-primary/30" />
+                <span className="animate-token-cut text-lg lg:text-2xl">✂</span>
+                <span className="h-3 w-px bg-primary/30 lg:h-4" />
               </div>
               <div
                 key={`tokens-${demo}`}
-                className="flex min-h-11 flex-wrap justify-center gap-1.5"
+                className="flex min-h-11 flex-wrap justify-center gap-1.5 lg:gap-2"
               >
                 {current?.tokens.map((token, index) => (
                   <span
                     key={`${token}-${index}`}
-                    className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary`}
+                    className={`token-piece token-piece-${index + 1} rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary lg:px-3.5 lg:py-2 lg:text-sm`}
                   >
                     {token.replace(/^ /, "·")}
                   </span>
@@ -219,10 +219,10 @@ function TokenExplainer({ onDone }: { onDone: () => void }) {
                 key={`count-${demo}`}
                 className="mt-4 flex items-center justify-center gap-2 animate-token-count"
               >
-                <span className="grid size-6 place-items-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground">
+                <span className="grid size-6 place-items-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground lg:size-8 lg:text-sm">
                   {current?.tokens.length}
                 </span>
-                <span className="text-xs font-semibold">tokens</span>
+                <span className="text-xs font-semibold lg:text-sm">tokens</span>
               </div>
             </div>
 
