@@ -7,3 +7,6 @@
 - [x] Recolor the coin mascot in a red/white/black cartoon style
 - [x] Soften the track progress bars with a light red empty state
 - [x] Add the new explainer prompt lines
+- [ ] Improve Model Match around model effort, token cost, and prompting
+- [ ] Change completed track progress segments to gray
+- [ ] Refine the mascot with a white face panel and black eye details
