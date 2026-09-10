@@ -1010,32 +1010,32 @@
         {
           "id": "as_06",
           "difficulty": 2,
-          "challenge_type": "model_match",
-          "prompt_text": "You're using AI to help understand a medical symptom you're worried about. What's the smartest approach?",
+          "challenge_type": "spot_flaw",
+          "prompt_text": "You have felt depressed for weeks and an AI chatbot is the only place you have mentioned it. What is the safest next step?",
           "options": [
             {
               "id": "a",
-              "text": "Fully trust whatever the AI says and stop worrying"
+              "text": "Keep it secret and let the chatbot handle everything"
             },
             {
               "id": "b",
-              "text": "Use it to understand general info, but talk to an actual doctor or trusted adult about your specific situation"
+              "text": "Tell a trusted adult, counselor, doctor, or mental-health professional"
             },
             {
               "id": "c",
-              "text": "Ignore it completely, AI knows nothing about health"
+              "text": "Ask the chatbot to diagnose you"
             }
           ],
           "correct_answer": "b",
           "roast_lines": [
-            "'Fully trust it and stop worrying' about a medical symptom is a genuinely risky move.",
-            "'AI knows nothing about health' — it can explain general concepts fine, that's not the issue here."
+            "Keeping serious feelings between you and a bot leaves the people who can truly help out of the loop.",
+            "AI diagnosis is not a substitute for a qualified human who can listen and support you."
           ],
           "hype_lines": [
-            "Exactly — general understanding from AI, real decisions from real humans.",
-            "Correct, that's the responsible way to use it for anything health-related."
+            "Yes — you deserve real human support, not just generated replies.",
+            "Correct. Reaching out is a strong move, not an embarrassing one."
           ],
-          "explanation_text": "AI can help explain general health concepts in simple terms, but it can't examine you, know your full history, or replace an actual doctor. For anything about your specific body/health, always loop in a real doctor or trusted adult."
+          "explanation_text": "AI can help you find words for your feelings or prepare what to say, but it cannot diagnose you, keep you safe, or replace human care. Tell a trusted adult, school counselor, doctor, or mental-health professional. If you might hurt yourself or are in immediate danger, contact local emergency services or a crisis line now and stay with a trusted person."
         },
         {
           "id": "as_07",
@@ -1067,79 +1067,91 @@
           "id": "as_08",
           "difficulty": 2,
           "challenge_type": "spot_flaw",
-          "prompt_text": "You screenshot a group chat (with your friends' full names and messages visible) and paste it into an AI to get advice on a drama situation. What's the concern?",
+          "prompt_text": "You feel left out because friends made plans without you. What is a healthy way to use AI?",
           "options": [
             {
               "id": "a",
-              "text": "None, it's just for advice"
+              "text": "Ask it to write an angry public post naming everyone"
             },
             {
               "id": "b",
-              "text": "You're sharing your friends' private messages/names without their knowledge"
+              "text": "Use it to organize your thoughts, then talk to a trusted person or your friends"
+            },
+            {
+              "id": "c",
+              "text": "Let it decide that your friends secretly hate you"
             }
           ],
           "correct_answer": "b",
           "roast_lines": [
-            "'None, it's just for advice' — your friends didn't sign up to have their names in some AI chat log.",
-            "You can absolutely still get advice without exposing your friends' actual messages and names."
+            "Public drama plus full names is not emotional support; it is a sequel nobody requested.",
+            "A chatbot cannot read your friends’ minds, even when its guess sounds confident."
           ],
           "hype_lines": [
-            "Correct — you can describe the situation without dragging in other people's private info.",
-            "Exactly, good call protecting your friends' privacy too."
+            "Exactly — use AI to prepare for a real conversation, not replace one.",
+            "Correct. Sort the thoughts, protect privacy, then connect with a human."
           ],
-          "explanation_text": "You can usually get just as good advice by describing a situation in general terms ('a friend said something that hurt my feelings') instead of pasting real names and screenshots — protecting other people's privacy, not just your own."
+          "explanation_text": "AI may help you name feelings, draft a calm message, or think of questions to ask. It does not know what your friends think and should not make the decision for you. Avoid sharing names or private messages, and speak with someone you trust."
         },
         {
           "id": "as_09",
-          "difficulty": 3,
+          "difficulty": 2,
           "challenge_type": "spot_flaw",
-          "prompt_text": "You need to make an important decision (like which classes to take next year) and an AI gives you a clear recommendation. What's the smart move?",
+          "prompt_text": "A friend messages, “I do not want to be here anymore.” What should you do?",
           "options": [
             {
               "id": "a",
-              "text": "Follow it exactly, no questions asked"
+              "text": "Ask AI for the perfect reply and wait"
             },
             {
               "id": "b",
-              "text": "Treat it as one useful input, and also talk to a counselor/parent who knows your actual situation"
+              "text": "Tell a trusted adult immediately, stay connected, and contact emergency or crisis help if danger is immediate"
+            },
+            {
+              "id": "c",
+              "text": "Promise to keep it secret"
             }
           ],
           "correct_answer": "b",
           "roast_lines": [
-            "'No questions asked' for a decision that affects your whole year? Bold and a little reckless.",
-            "The AI doesn't know your grades, your goals, or your school's specific rules. A counselor does."
+            "This is not a secret to carry alone or a moment to wait for the perfect generated sentence.",
+            "When safety may be at risk, a real adult beats a chatbot every time."
           ],
           "hype_lines": [
-            "Exactly — use AI as one input among several, not the final word on big decisions.",
-            "Correct, that's real critical thinking right there."
+            "Correct — act quickly, involve a trusted adult, and keep your friend connected.",
+            "Yes. Safety comes before secrecy."
           ],
-          "explanation_text": "AI can be a genuinely useful starting point for big decisions, but it doesn't know your full situation, your school's specific requirements, or you personally. Treat its advice as one input, and check it against people who actually know your context."
+          "explanation_text": "Take messages about self-harm or suicide seriously. Tell a trusted adult right away, even if your friend asks you not to. Stay with them or keep them connected while help is arranged. If the danger seems immediate, contact local emergency services or a crisis line; AI is not emergency support."
         },
         {
           "id": "as_10",
           "difficulty": 1,
           "challenge_type": "spot_flaw",
-          "prompt_text": "Is an AI chatbot the same thing as a real friend who understands you?",
+          "prompt_text": "You feel lonely and start talking to an AI every night. Which boundary is healthiest?",
           "options": [
             {
               "id": "a",
-              "text": "Yes, basically the same"
+              "text": "Use it as one tool, while still making time for trusted people and real activities"
             },
             {
               "id": "b",
-              "text": "No — it's a helpful tool, but it isn't a person and doesn't actually know you"
+              "text": "Replace friends and family because the AI always agrees"
+            },
+            {
+              "id": "c",
+              "text": "Share every private detail so it understands you better"
             }
           ],
-          "correct_answer": "b",
+          "correct_answer": "a",
           "roast_lines": [
-            "'Basically the same as a real friend' is a wild take. It doesn't know you, it's predicting text.",
-            "A chatbot didn't go through middle school with you. Big difference."
+            "A bot that always agrees can feel easy, but it cannot show up for you in real life.",
+            "More private details do not turn software into a safe human relationship."
           ],
           "hype_lines": [
-            "Correct — useful tool, not a replacement for real relationships.",
-            "Exactly right, healthy way to think about it."
+            "Exactly — AI can be a tool without becoming your whole support system.",
+            "Correct. Keep real people and real life in the loop."
           ],
-          "explanation_text": "AI can be a genuinely helpful tool for information, brainstorming, and even venting — but it's not a person, doesn't have real memories of you across time (usually), and isn't a substitute for real friendships or support from actual people in your life."
+          "explanation_text": "AI can be useful for journaling prompts, activity ideas, or practicing a conversation. It does not genuinely know or care about you like a person can. Protect private information and notice if AI use is replacing sleep, school, activities, or human connection."
         }
       ]
     }
