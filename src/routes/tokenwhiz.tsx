@@ -54,7 +54,7 @@ function TokenWhiz() {
         <header className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <img
-              src={logoAsset.url}
+              src={logoAsset}
               alt="TokenzUp coin mascot"
               width={36}
               height={36}
