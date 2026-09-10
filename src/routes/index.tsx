@@ -70,19 +70,19 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
         <BrandMark />
 
         {step === 0 ? (
-          <div className="mt-10 flex flex-1 flex-col">
-            <h1 className="font-display text-3xl font-semibold leading-tight">
+          <div className="mt-10 flex flex-1 flex-col lg:mt-14">
+            <h1 className="font-display text-3xl font-semibold leading-tight lg:text-4xl">
               Pick your face.
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="mt-2 text-sm text-muted-foreground lg:text-base">
               This is you getting roasted later. Choose wisely.
             </p>
-            <div className="mt-6 grid grid-cols-4 gap-3">
+            <div className="mt-6 grid grid-cols-4 gap-3 lg:mt-8 lg:grid-cols-5 lg:gap-4">
               {AVATARS.map((a) => (
                 <button
                   key={a}
                   onClick={() => setAvatar(a)}
-                  className={`grid aspect-square place-items-center rounded-2xl text-3xl ring-1 transition-transform active:scale-95 ${
+                  className={`grid aspect-square place-items-center rounded-2xl text-3xl ring-1 transition-transform active:scale-95 lg:text-4xl ${
                     avatar === a
                       ? "bg-primary/20 ring-2 ring-primary"
                       : "glass ring-border"
@@ -95,7 +95,7 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
             <button
               disabled={!avatar}
               onClick={() => setStep(1)}
-              className="mt-auto w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground disabled:opacity-40"
+              className="mt-auto w-full rounded-2xl bg-primary py-4 font-display text-base font-semibold text-primary-foreground disabled:opacity-40 lg:py-5"
             >
               That's me
             </button>
