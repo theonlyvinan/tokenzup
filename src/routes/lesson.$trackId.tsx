@@ -16,6 +16,8 @@ export const Route = createFileRoute("/lesson/$trackId")({
   head: () => ({
     meta: [
       { title: "Lesson — Token Broke" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         name: "description",
         content:
@@ -114,6 +116,7 @@ function Lesson() {
       </div>
 
       {result?.correct && <Confetti />}
+      {result && <ReactionBurst good={result.correct} />}
 
       <div className="relative mx-auto flex min-h-screen w-full max-w-[440px] flex-col px-4 pb-40 pt-5">
         <header className="flex items-center justify-between">
@@ -124,7 +127,7 @@ function Lesson() {
           >
             ←
           </Link>
-          <div className="mx-3 h-2 flex-1 overflow-hidden rounded-full bg-white/10">
+          <div className="mx-3 h-2 flex-1 overflow-hidden rounded-full bg-foreground/10">
             <div
               className="h-full rounded-full bg-lime transition-all duration-500"
               style={{ width: `${((i + (result ? 1 : 0)) / track.scenarios.length) * 100}%` }}
@@ -177,10 +180,10 @@ function Lesson() {
                   }`}
                   style={{ animationDelay: `${n * 45}ms` }}
                 >
-                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white/10 font-display text-sm font-semibold text-muted-foreground">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-foreground/5 font-display text-sm font-semibold text-muted-foreground">
                     {o.id.toUpperCase()}
                   </span>
-                  <span className="text-sm leading-snug text-white/85">{o.text}</span>
+                  <span className="text-sm leading-snug text-foreground/85">{o.text}</span>
                 </button>
               );
             })}
@@ -241,7 +244,7 @@ function DuelInput({
         onChange={(e) => setDraft(e.target.value)}
         rows={5}
         placeholder="Type the prompt you'd actually send…"
-        className="w-full resize-none rounded-2xl bg-ink2/60 p-4 text-sm leading-relaxed text-white/85 ring-1 ring-border outline-none placeholder:text-white/30 focus:ring-primary"
+        className="w-full resize-none rounded-2xl bg-ink2/60 p-4 text-sm leading-relaxed text-foreground/85 ring-1 ring-border outline-none placeholder:text-muted-foreground/70 focus:ring-primary"
       />
       {scenario.rubric && (
         <p className="mt-2 pl-1 text-[11px] text-muted-foreground">
@@ -270,7 +273,7 @@ function FeedbackSheet({
         <div
           className={`glass-strong rounded-t-[28px] p-5 pb-7 ${good ? "animate-sheet" : "animate-shake"}`}
         >
-          <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-white/20" />
+          <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-foreground/20" />
           <div className="flex items-start gap-4">
             <div
               className={`grid size-16 shrink-0 place-items-center rounded-2xl text-4xl ring-1 ${
@@ -298,15 +301,15 @@ function FeedbackSheet({
                   <span className={r.hit ? "text-lime" : "text-magenta"}>
                     {r.hit ? "✓" : "✕"}
                   </span>
-                  <span className="text-white/75">{r.criterion}</span>
+                  <span className="text-foreground/75">{r.criterion}</span>
                 </li>
               ))}
             </ul>
           )}
 
           {scenario.example_good_answer && (
-            <p className="mt-3 rounded-2xl bg-white/6 p-3 text-sm leading-relaxed text-white/70 ring-1 ring-border">
-              <span className="font-semibold text-white/90">Try this: </span>
+            <p className="mt-3 rounded-2xl bg-foreground/5 p-3 text-sm leading-relaxed text-foreground/70 ring-1 ring-border">
+              <span className="font-semibold text-foreground/90">Try this: </span>
               {scenario.example_good_answer}
             </p>
           )}
@@ -315,7 +318,7 @@ function FeedbackSheet({
             <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan">
               🍵 Here's the tea
             </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-white/80">
+            <p className="mt-1.5 text-sm leading-relaxed text-foreground/80">
               {scenario.explanation_text}
             </p>
           </div>
@@ -328,6 +331,28 @@ function FeedbackSheet({
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+function ReactionBurst({ good }: { good: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none fixed inset-x-0 top-[14vh] z-40 mx-auto grid w-fit place-items-center ${
+        good ? "animate-reaction-good" : "animate-reaction-oops"
+      }`}
+    >
+      <span className="text-7xl drop-shadow-lg">{good ? "🥳" : "🫠"}</span>
+      <span
+        className={`mt-1 rounded-full px-4 py-1.5 font-display text-sm font-bold uppercase ${
+          good
+            ? "bg-lime text-background"
+            : "bg-primary text-primary-foreground"
+        }`}
+      >
+        {good ? "Absolutely cooked" : "Oof. Plot twist."}
+      </span>
     </div>
   );
 }

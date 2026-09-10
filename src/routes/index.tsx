@@ -8,6 +8,8 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Token Broke — Learn how AI actually works" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         name: "description",
         content:
@@ -95,7 +97,7 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
             <h1 className="mt-4 font-display text-3xl font-semibold leading-tight">
               AI doesn't read words. It reads tokens.
             </h1>
-            <div className="mt-5 space-y-3 text-sm leading-relaxed text-white/80">
+            <div className="mt-5 space-y-3 text-sm leading-relaxed text-foreground/80">
               <p className="glass rounded-2xl p-4">
                 A <strong>token</strong> is a chunk of text — about 4 characters,
                 or ¾ of a word. "cat" is one token. "antidisestablishmentarianism"
@@ -173,12 +175,12 @@ function TrackMap() {
                 className="block rounded-3xl glass p-4 transition-transform active:scale-[0.98]"
               >
                 <div className="flex items-start gap-3">
-                  <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/8 text-2xl ring-1 ring-border">
+                  <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-foreground/5 text-2xl ring-1 ring-border">
                     {TRACK_EMOJI[track.track_id]}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-white/8 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      <span className="rounded-full bg-foreground/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                         Track {TRACK_LETTER[track.track_id]}
                       </span>
                       <span className="text-xs text-muted-foreground">
@@ -201,7 +203,7 @@ function TrackMap() {
                       <div
                         key={s.id}
                         className={`h-2 flex-1 rounded-full ${
-                          cleared ? "bg-lime" : "bg-white/10"
+                          cleared ? "bg-lime" : "bg-foreground/10"
                         }`}
                       />
                     );

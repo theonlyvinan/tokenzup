@@ -16,7 +16,7 @@ export function BrokeMeter({ value, compact }: Props) {
     return (
       <div className="flex items-center gap-2">
         <span className="text-lg leading-none">{face(v)}</span>
-        <div className="h-2 w-20 overflow-hidden rounded-full bg-white/10 ring-1 ring-border">
+        <div className="h-2 w-20 overflow-hidden rounded-full bg-foreground/10 ring-1 ring-border">
           <div
             className={`h-full rounded-full transition-all duration-500 ${color}`}
             style={{ width: `${v}%` }}
@@ -28,11 +28,11 @@ export function BrokeMeter({ value, compact }: Props) {
 
   return (
     <div className="flex items-center gap-4">
-      <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white/8 text-4xl ring-1 ring-border">
+      <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-foreground/5 text-4xl ring-1 ring-border">
         {face(v)}
       </div>
       <div className="flex-1">
-        <div className="h-3 overflow-hidden rounded-full bg-white/10 ring-1 ring-border">
+        <div className="h-3 overflow-hidden rounded-full bg-foreground/10 ring-1 ring-border">
           <div
             className={`h-full rounded-full transition-all duration-500 ${color}`}
             style={{ width: `${v}%` }}
