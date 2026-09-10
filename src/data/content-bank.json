@@ -1,6 +1,5 @@
 {
   "_readme": "Full content bank for TokenUp. Each scenario has: id, track, difficulty (1-3), challenge_type, prompt_text (the scenario shown to the user), type-specific fields, roast_lines (shown on wrong answer, pick randomly to avoid repetition), hype_lines (shown on right answer, pick randomly), and explanation_text (the 'Here's the tea' payoff shown after EITHER outcome, phrased so it works standalone). No XP/points fields — this app has no score layer, just content + reactions.",
-
   "tracks": [
     {
       "track_id": "token_basics",
@@ -13,8 +12,14 @@
           "challenge_type": "token_guess",
           "prompt_text": "Which of these uses MORE tokens?",
           "options": [
-            { "id": "a", "text": "\"cat\"" },
-            { "id": "b", "text": "\"antidisestablishmentarianism\"" }
+            {
+              "id": "a",
+              "text": "\"cat\""
+            },
+            {
+              "id": "b",
+              "text": "\"antidisestablishmentarianism\""
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -33,8 +38,14 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "True or false: 1 token always equals 1 word.",
           "options": [
-            { "id": "a", "text": "True" },
-            { "id": "b", "text": "False" }
+            {
+              "id": "a",
+              "text": "True"
+            },
+            {
+              "id": "b",
+              "text": "False"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -53,9 +64,18 @@
           "challenge_type": "token_guess",
           "prompt_text": "Roughly how many tokens is this sentence: \"I love pizza on Fridays.\"",
           "options": [
-            { "id": "a", "text": "About 6-7 tokens" },
-            { "id": "b", "text": "About 20 tokens" },
-            { "id": "c", "text": "1 token (it's one sentence)" }
+            {
+              "id": "a",
+              "text": "About 6-7 tokens"
+            },
+            {
+              "id": "b",
+              "text": "About 20 tokens"
+            },
+            {
+              "id": "c",
+              "text": "1 token (it's one sentence)"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
@@ -74,9 +94,18 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "You're chatting with an AI for a long time in the same conversation without starting a new chat. What happens to token usage?",
           "options": [
-            { "id": "a", "text": "It stays the same — only your new message counts" },
-            { "id": "b", "text": "It grows — the AI re-reads the whole conversation each time" },
-            { "id": "c", "text": "It resets every 10 messages automatically" }
+            {
+              "id": "a",
+              "text": "It stays the same — only your new message counts"
+            },
+            {
+              "id": "b",
+              "text": "It grows — the AI re-reads the whole conversation each time"
+            },
+            {
+              "id": "c",
+              "text": "It resets every 10 messages automatically"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -95,9 +124,18 @@
           "challenge_type": "token_guess",
           "prompt_text": "Which costs more tokens to process: pasting in a 5-page essay to get feedback, or asking \"what's 2+2\"?",
           "options": [
-            { "id": "a", "text": "The 5-page essay" },
-            { "id": "b", "text": "\"what's 2+2\"" },
-            { "id": "c", "text": "They're the same" }
+            {
+              "id": "a",
+              "text": "The 5-page essay"
+            },
+            {
+              "id": "b",
+              "text": "\"what's 2+2\""
+            },
+            {
+              "id": "c",
+              "text": "They're the same"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
@@ -116,9 +154,18 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "You paste a huge chunk of text in Spanish and the same message translated to English. Which one uses more tokens, generally?",
           "options": [
-            { "id": "a", "text": "The Spanish version, often" },
-            { "id": "b", "text": "The English version, always" },
-            { "id": "c", "text": "Language never affects token count" }
+            {
+              "id": "a",
+              "text": "The Spanish version, often"
+            },
+            {
+              "id": "b",
+              "text": "The English version, always"
+            },
+            {
+              "id": "c",
+              "text": "Language never affects token count"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
@@ -137,9 +184,18 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "Why do AI apps sometimes say a conversation is \"too long\" and ask you to start a new chat?",
           "options": [
-            { "id": "a", "text": "The app is just being annoying" },
-            { "id": "b", "text": "The conversation hit the model's token limit (context window)" },
-            { "id": "c", "text": "You typed too many question marks" }
+            {
+              "id": "a",
+              "text": "The app is just being annoying"
+            },
+            {
+              "id": "b",
+              "text": "The conversation hit the model's token limit (context window)"
+            },
+            {
+              "id": "c",
+              "text": "You typed too many question marks"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -158,9 +214,18 @@
           "challenge_type": "token_guess",
           "prompt_text": "You need an AI to read through your entire 60-page group project doc and give feedback on just the intro paragraph. What's the smarter move, token-wise?",
           "options": [
-            { "id": "a", "text": "Paste the whole 60 pages every time you have a follow-up question" },
-            { "id": "b", "text": "Paste just the intro paragraph plus a sentence of context" },
-            { "id": "c", "text": "There's no difference, tokens don't care" }
+            {
+              "id": "a",
+              "text": "Paste the whole 60 pages every time you have a follow-up question"
+            },
+            {
+              "id": "b",
+              "text": "Paste just the intro paragraph plus a sentence of context"
+            },
+            {
+              "id": "c",
+              "text": "There's no difference, tokens don't care"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -179,8 +244,14 @@
           "challenge_type": "token_guess",
           "prompt_text": "Which is more token-efficient for the same request?",
           "options": [
-            { "id": "a", "text": "\"Could you possibly, if it's not too much trouble, maybe help me write a short poem about the ocean?\"" },
-            { "id": "b", "text": "\"Write a short poem about the ocean.\"" }
+            {
+              "id": "a",
+              "text": "\"Could you possibly, if it's not too much trouble, maybe help me write a short poem about the ocean?\""
+            },
+            {
+              "id": "b",
+              "text": "\"Write a short poem about the ocean.\""
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -199,8 +270,14 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "True or false: emojis and punctuation can count as tokens too.",
           "options": [
-            { "id": "a", "text": "True" },
-            { "id": "b", "text": "False, only letters count" }
+            {
+              "id": "a",
+              "text": "True"
+            },
+            {
+              "id": "b",
+              "text": "False, only letters count"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
@@ -215,7 +292,6 @@
         }
       ]
     },
-
     {
       "track_id": "prompt_engineering",
       "track_name": "Prompt Engineering 101",
@@ -226,7 +302,12 @@
           "difficulty": 1,
           "challenge_type": "prompt_duel",
           "prompt_text": "Your best friend loves skateboarding and horror movies. Their birthday is this week and you have $30. Write a prompt asking an AI to help you find a gift.",
-          "rubric": ["mentions budget", "mentions interests (skate/horror)", "specifies quantity of ideas or format", "gives age or context if relevant"],
+          "rubric": [
+            "mentions budget",
+            "mentions interests (skate/horror)",
+            "specifies quantity of ideas or format",
+            "gives age or context if relevant"
+          ],
           "example_good_answer": "Suggest 3 birthday gift ideas under $30 for a 14-year-old who's really into skateboarding and horror movies.",
           "roast_lines": [
             "\"help me find a gift\" could mean a toothbrush or a yacht. The AI is not psychic.",
@@ -244,9 +325,18 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "What's wrong with this prompt: \"Write something for my project.\"",
           "options": [
-            { "id": "a", "text": "It's too vague — no topic, format, or length given" },
-            { "id": "b", "text": "Nothing, it's a perfectly clear prompt" },
-            { "id": "c", "text": "It's too long" }
+            {
+              "id": "a",
+              "text": "It's too vague — no topic, format, or length given"
+            },
+            {
+              "id": "b",
+              "text": "Nothing, it's a perfectly clear prompt"
+            },
+            {
+              "id": "c",
+              "text": "It's too long"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
@@ -264,7 +354,12 @@
           "difficulty": 2,
           "challenge_type": "prompt_duel",
           "prompt_text": "You want an AI to write a caption for an Instagram post of your dog wearing sunglasses. Write a prompt that would get a genuinely good result.",
-          "rubric": ["specifies platform/format (caption, short)", "gives subject detail (dog, sunglasses)", "gives tone (funny, chill, etc.)", "gives length"],
+          "rubric": [
+            "specifies platform/format (caption, short)",
+            "gives subject detail (dog, sunglasses)",
+            "gives tone (funny, chill, etc.)",
+            "gives length"
+          ],
           "example_good_answer": "Write a short, funny Instagram caption (under 15 words) for a photo of my dog wearing sunglasses, kind of a 'too cool for school' vibe.",
           "roast_lines": [
             "\"caption for my dog pic\" — the AI doesn't know the pic. It doesn't know the vibe. It knows nothing.",
@@ -282,9 +377,18 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "What's wrong with this prompt: \"Explain World War 2 but keep it short but also cover everything in detail.\"",
           "options": [
-            { "id": "a", "text": "It contradicts itself — short AND fully detailed can't both happen" },
-            { "id": "b", "text": "Nothing, that's a totally doable request" },
-            { "id": "c", "text": "It's missing punctuation" }
+            {
+              "id": "a",
+              "text": "It contradicts itself — short AND fully detailed can't both happen"
+            },
+            {
+              "id": "b",
+              "text": "Nothing, that's a totally doable request"
+            },
+            {
+              "id": "c",
+              "text": "It's missing punctuation"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
@@ -302,7 +406,11 @@
           "difficulty": 2,
           "challenge_type": "prompt_duel",
           "prompt_text": "You want to learn how to write a cover letter but don't know where to start. Instead of just saying \"write me a cover letter,\" write a prompt that breaks the task into steps.",
-          "rubric": ["asks AI to break task into steps or ask clarifying questions first", "provides some context (job/field)", "shows a plan rather than a single vague ask"],
+          "rubric": [
+            "asks AI to break task into steps or ask clarifying questions first",
+            "provides some context (job/field)",
+            "shows a plan rather than a single vague ask"
+          ],
           "example_good_answer": "I've never written a cover letter before. Can you first ask me 3-4 questions about the job I'm applying for, then use my answers to help me draft it step by step?",
           "roast_lines": [
             "You just asked for the finished cover letter with zero info. It's going to be generic mush.",
@@ -320,9 +428,18 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "You give an AI an example of the style you want (\"write like this example: ...\") before asking it to write your own paragraph. What's this technique called, in simple terms?",
           "options": [
-            { "id": "a", "text": "Showing it an example first (a.k.a. few-shot prompting)" },
-            { "id": "b", "text": "Jailbreaking" },
-            { "id": "c", "text": "Token stuffing" }
+            {
+              "id": "a",
+              "text": "Showing it an example first (a.k.a. few-shot prompting)"
+            },
+            {
+              "id": "b",
+              "text": "Jailbreaking"
+            },
+            {
+              "id": "c",
+              "text": "Token stuffing"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
@@ -340,7 +457,12 @@
           "difficulty": 1,
           "challenge_type": "prompt_duel",
           "prompt_text": "You're texting like normal with your friends and want an AI to help translate that energy into a formal email to a teacher asking for an extension. Write the prompt.",
-          "rubric": ["specifies tone (formal/polite)", "specifies recipient (teacher)", "gives reason/context", "specifies it's an email format"],
+          "rubric": [
+            "specifies tone (formal/polite)",
+            "specifies recipient (teacher)",
+            "gives reason/context",
+            "specifies it's an email format"
+          ],
           "example_good_answer": "Write a short, polite, formal email to my teacher asking for a 2-day extension on my essay because I was sick. Keep it respectful, not overly dramatic.",
           "roast_lines": [
             "You didn't say it needed to be formal OR that it's for a teacher. It might come back sounding like a text to your group chat.",
@@ -358,9 +480,18 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "What's the problem with this prompt: \"Make my essay better.\" (with the essay pasted below it)",
           "options": [
-            { "id": "a", "text": "It's missing what 'better' means — grammar? Structure? Tone? Length?" },
-            { "id": "b", "text": "Nothing, pasting the essay is enough" },
-            { "id": "c", "text": "It's too polite" }
+            {
+              "id": "a",
+              "text": "It's missing what 'better' means — grammar? Structure? Tone? Length?"
+            },
+            {
+              "id": "b",
+              "text": "Nothing, pasting the essay is enough"
+            },
+            {
+              "id": "c",
+              "text": "It's too polite"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
@@ -378,7 +509,11 @@
           "difficulty": 3,
           "challenge_type": "prompt_duel",
           "prompt_text": "You want an AI to quiz you on your Spanish vocab for tomorrow's test, one question at a time, waiting for your answer before continuing. Write that prompt.",
-          "rubric": ["specifies interactive/one-at-a-time format", "specifies subject (Spanish vocab)", "gives some structure (wait for answer, give feedback)"],
+          "rubric": [
+            "specifies interactive/one-at-a-time format",
+            "specifies subject (Spanish vocab)",
+            "gives some structure (wait for answer, give feedback)"
+          ],
           "example_good_answer": "Quiz me on Spanish vocab, one question at a time. Wait for my answer before giving the next question, and tell me if I got it right or wrong with the correct answer.",
           "roast_lines": [
             "You just said 'quiz me on Spanish' — it might dump all 20 questions and answers at once. Not what you wanted.",
@@ -396,8 +531,14 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "Two prompts, same goal (get help studying for a bio test). Which is better?\nA: \"help me study\"\nB: \"Quiz me with 5 multiple choice questions on cell division, based on 9th grade bio level\"",
           "options": [
-            { "id": "a", "text": "Prompt A" },
-            { "id": "b", "text": "Prompt B" }
+            {
+              "id": "a",
+              "text": "Prompt A"
+            },
+            {
+              "id": "b",
+              "text": "Prompt B"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -412,223 +553,313 @@
         }
       ]
     },
-
     {
       "track_id": "model_selection",
       "track_name": "Model Selection",
-      "description": "Picking the right tool for the job — fast vs. deep, text vs. image vs. code.",
+      "description": "Pick the right model effort for the task — better results without wasting tokens or money.",
       "scenarios": [
         {
           "id": "ms_01",
           "difficulty": 1,
           "challenge_type": "model_match",
-          "prompt_text": "You need a quick answer to \"what year did the Titanic sink?\" What kind of AI tool fits best?",
+          "prompt_text": "You need to fix spelling in a two-sentence text. Which model is the smartest pick?",
           "options": [
-            { "id": "a", "text": "A fast, everyday chat assistant" },
-            { "id": "b", "text": "A slow, deep-reasoning model built for complex research" },
-            { "id": "c", "text": "An image generator" }
+            {
+              "id": "a",
+              "text": "Claude Haiku or an OpenAI mini model — fast and low-cost"
+            },
+            {
+              "id": "b",
+              "text": "Claude Opus or a top reasoning model — maximum effort"
+            },
+            {
+              "id": "c",
+              "text": "An image generator"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
-            "You brought a research supercomputer to answer a one-line trivia question. Overkill much?",
-            "An image generator for a date question? It's going to draw you a boat, not an answer."
+            "You hired the heavyweight model to fight one typo. Your token budget just fainted.",
+            "An image generator can make the typo look pretty. It still cannot fix the sentence."
           ],
           "hype_lines": [
-            "Exactly — quick factual questions don't need heavy horsepower.",
-            "Correct. Use the fast tool for fast questions."
+            "Exactly — tiny task, lightweight model, tiny bill.",
+            "Correct. Save the expensive brainpower for an actually hard problem."
           ],
-          "explanation_text": "For quick, simple factual questions, a fast everyday assistant is the right call — it's quicker and there's no need to burn extra time/resources on a heavy-duty model built for complex, multi-step reasoning."
+          "explanation_text": "Haiku-style and mini models are ideal for short rewrites, extraction, classification, and simple questions. They use less compute, respond faster, and usually cost less than premium models."
         },
         {
           "id": "ms_02",
           "difficulty": 2,
           "challenge_type": "model_match",
-          "prompt_text": "You need to summarize a 40-page PDF of dense history notes before tomorrow's quiz. What fits best?",
+          "prompt_text": "You want feedback on a 900-word history essay: structure, weak evidence, and three specific revisions. Best pick?",
           "options": [
-            { "id": "a", "text": "A fast assistant with a short memory/context limit" },
-            { "id": "b", "text": "A model built to handle long documents and deep context" },
-            { "id": "c", "text": "An image generator" }
+            {
+              "id": "a",
+              "text": "Claude Haiku or an OpenAI mini model"
+            },
+            {
+              "id": "b",
+              "text": "Claude Sonnet or an OpenAI flagship model"
+            },
+            {
+              "id": "c",
+              "text": "Claude Opus or the heaviest reasoning model"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
-            "A short-context model is going to choke on 40 pages and forget page 3 by page 20.",
-            "An image generator can't read your PDF, it can only draw stuff."
+            "The cheapest model may skim this like it is reading terms and conditions.",
+            "Opus can do it, but sending in the final boss for normal essay feedback is pricey overkill."
           ],
           "hype_lines": [
-            "Correct — long documents need a model that can actually hold that much info at once.",
-            "Yep, this is exactly what long-context models are built for."
+            "Sonnet-level effort is the sweet spot: capable without going full wallet-eater.",
+            "Correct — medium complexity deserves a balanced model."
           ],
-          "explanation_text": "Long, dense documents need a model with a big enough context window to actually hold the whole thing in view — otherwise it loses track of earlier pages. Models designed for long documents handle this far better than lightweight, short-context tools."
+          "explanation_text": "Sonnet-style or flagship general models balance quality, speed, and price. Use them for thoughtful writing feedback, analysis, and multi-part instructions that need care but not maximum reasoning."
         },
         {
           "id": "ms_03",
-          "difficulty": 1,
+          "difficulty": 3,
           "challenge_type": "model_match",
-          "prompt_text": "You want a poster image for your school club with cartoon-style art. What tool fits?",
+          "prompt_text": "You must compare six research papers, find contradictions, and build a carefully sourced argument. Which effort level fits?",
           "options": [
-            { "id": "a", "text": "A text-based chat assistant" },
-            { "id": "b", "text": "An image generator" },
-            { "id": "c", "text": "A code helper" }
+            {
+              "id": "a",
+              "text": "Haiku / mini — optimize only for speed"
+            },
+            {
+              "id": "b",
+              "text": "Sonnet / flagship — balanced everyday work"
+            },
+            {
+              "id": "c",
+              "text": "Opus / advanced reasoning — highest effort"
+            }
           ],
-          "correct_answer": "b",
+          "correct_answer": "c",
           "roast_lines": [
-            "A code helper is going to write you a Python script, not a poster. Not the vibe.",
-            "A text chatbot can describe a cartoon poster in words. It cannot draw you one."
+            "Six papers plus contradictions on the lightest model? It is about to speed-read your grade into danger.",
+            "This is not casual summarizing. The task needs the big thinking budget."
           ],
           "hype_lines": [
-            "Obviously — visual tasks need a visual tool.",
-            "Correct, straight to the point."
+            "Correct — this is when premium reasoning can earn its higher token cost.",
+            "Yep. Hard synthesis is a valid reason to bring out the heavyweight."
           ],
-          "explanation_text": "Text-based chat models are great with words, but they don't generate images. For visual output like posters or art, you need a model specifically built for image generation."
+          "explanation_text": "Use an Opus-class or advanced reasoning model when mistakes matter and the task requires deep synthesis across many sources. It costs more, so reserve it for work where the extra reasoning is valuable."
         },
         {
           "id": "ms_04",
           "difficulty": 2,
           "challenge_type": "model_match",
-          "prompt_text": "Your code has a bug and you need help figuring out what's wrong with your Python script. Best fit?",
+          "prompt_text": "You have 200 product reviews and only need each labeled positive, neutral, or negative. Best choice?",
           "options": [
-            { "id": "a", "text": "An image generator" },
-            { "id": "b", "text": "A model strong at code / logic tasks" },
-            { "id": "c", "text": "A model designed mainly for casual conversation" }
+            {
+              "id": "a",
+              "text": "A lightweight Haiku or OpenAI mini model"
+            },
+            {
+              "id": "b",
+              "text": "A premium Opus-class reasoning model"
+            },
+            {
+              "id": "c",
+              "text": "An image model"
+            }
           ],
-          "correct_answer": "b",
+          "correct_answer": "a",
           "roast_lines": [
-            "You brought an image generator to fix a bug. It will draw you a very nice picture of a broken laptop, and that's it.",
-            "'Casual conversation' model for debugging code is like asking your chill friend to do your taxes."
+            "Premium reasoning for three labels? That is a limo ride to the mailbox.",
+            "The image model will give the reviews a makeover instead of sorting them."
           ],
           "hype_lines": [
-            "Exactly — some models are specifically strong with code and logic.",
-            "Correct, you matched the task to a model built for it."
+            "Correct — repeatable, simple work belongs on the cheaper model.",
+            "Nice. High volume plus low complexity equals lightweight model."
           ],
-          "explanation_text": "Different models have different strengths — some are tuned more for coding and logical/step-by-step tasks, which makes them much better at spotting bugs and reasoning through code than a general chit-chat–focused model."
+          "explanation_text": "Classification is usually simple but can involve lots of input tokens. A lightweight model keeps the per-token cost down, which matters when the same task runs hundreds of times."
         },
         {
           "id": "ms_05",
           "difficulty": 2,
           "challenge_type": "model_match",
-          "prompt_text": "You need to plan out a step-by-step study schedule that balances 5 classes, 2 sports practices, and a part-time job over 3 weeks. Best fit?",
+          "prompt_text": "A mini model keeps giving vague travel plans. Before paying for a stronger model, what should you try?",
           "options": [
-            { "id": "a", "text": "A fast assistant meant for quick one-liners" },
-            { "id": "b", "text": "A model built for deeper multi-step reasoning/planning" },
-            { "id": "c", "text": "An image generator" }
-          ],
-          "correct_answer": "b",
-          "roast_lines": [
-            "That's a multi-variable puzzle, not a one-liner. The quick-answer tool is going to half-ask it.",
-            "An image generator will make you a pretty calendar graphic with zero actual logic behind it."
-          ],
-          "hype_lines": [
-            "Correct — juggling multiple constraints is exactly what deeper reasoning models are for.",
-            "Yep, complex multi-part planning deserves the model that can actually think it through."
-          ],
-          "explanation_text": "Tasks with lots of moving parts and constraints (multiple classes, activities, deadlines) benefit from a model built for deeper, multi-step reasoning rather than a lightweight tool optimized for speed on simple asks."
-        },
-        {
-          "id": "ms_06",
-          "difficulty": 1,
-          "challenge_type": "model_match",
-          "prompt_text": "You just want to chat casually about your weekend plans and get quick opinions on movie ideas. Best fit?",
-          "options": [
-            { "id": "a", "text": "A fast, everyday chat assistant" },
-            { "id": "b", "text": "The heaviest, slowest deep-reasoning model available" },
-            { "id": "c", "text": "A code helper" }
+            {
+              "id": "a",
+              "text": "Add destination, dates, budget, interests, and the exact output format"
+            },
+            {
+              "id": "b",
+              "text": "Repeat “make it better” five times"
+            },
+            {
+              "id": "c",
+              "text": "Jump straight to the most expensive model"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
-            "You brought the heaviest, slowest model to talk about what movie to watch. That's like using a bulldozer to plant a flower.",
-            "A code helper does not have movie opinions. It has bugs to fix."
+            "“Make it better” is not context. It is a wish wearing quotation marks.",
+            "You upgraded the model before upgrading the prompt. The wallet took damage for no reason."
           ],
           "hype_lines": [
-            "Exactly — casual chat doesn't need the biggest engine in the garage.",
-            "Correct, matched the vibe to the tool."
+            "Exactly — better instructions can beat a costly model upgrade.",
+            "Correct. Fix the prompt before throwing more compute at it."
           ],
-          "explanation_text": "For light, casual conversation, a fast everyday assistant is the right fit — it's quicker and there's no benefit to using a heavier model built for complex tasks."
+          "explanation_text": "Model choice and prompt quality work together. A clear prompt with context, constraints, and format can make a cheaper model perform well; upgrade only when the task itself needs more reasoning."
+        },
+        {
+          "id": "ms_06",
+          "difficulty": 2,
+          "challenge_type": "model_match",
+          "prompt_text": "You need Python code for a small calculator, plus tests and a short explanation. Which choice is sensible?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A capable Sonnet or OpenAI flagship coding model"
+            },
+            {
+              "id": "b",
+              "text": "The cheapest mini model with no code context"
+            },
+            {
+              "id": "c",
+              "text": "An image generator"
+            }
+          ],
+          "correct_answer": "a",
+          "roast_lines": [
+            "No code context on the tiniest model? Enjoy debugging the debugging help.",
+            "An image generator may draw a gorgeous calculator. It will not run the tests."
+          ],
+          "hype_lines": [
+            "Correct — capable coding, solid instructions, no unnecessary maximum tier.",
+            "Yep. Balanced models handle normal coding work without premium overkill."
+          ],
+          "explanation_text": "For normal coding, a strong general or coding-capable model is often enough. Include the language, requirements, existing code, errors, and test expectations before escalating to the highest reasoning tier."
         },
         {
           "id": "ms_07",
           "difficulty": 3,
           "challenge_type": "model_match",
-          "prompt_text": "You need to compare 6 different long research articles and write an analysis pulling connections between them. Best fit?",
+          "prompt_text": "A hard scheduling problem has dozens of rules, conflicts, and no obvious solution. What should you choose?",
           "options": [
-            { "id": "a", "text": "A fast, lightweight assistant with a small context window" },
-            { "id": "b", "text": "A model with a large context window and strong reasoning" },
-            { "id": "c", "text": "An image generator" }
-          ],
-          "correct_answer": "b",
-          "roast_lines": [
-            "6 long articles is not a job for the 'small context window' tool. It'll forget article 1 by article 4.",
-            "Image generators don't read research articles, they draw pictures of cats."
-          ],
-          "hype_lines": [
-            "Correct — this needs both a big context window AND real reasoning power.",
-            "Exactly the right call for a heavy analysis task."
-          ],
-          "explanation_text": "Comparing multiple long sources and finding connections between them needs a model that can hold a lot of text in context at once AND reason across it — a job for a large-context, strong-reasoning model, not a lightweight quick-chat tool."
-        },
-        {
-          "id": "ms_08",
-          "difficulty": 1,
-          "challenge_type": "model_match",
-          "prompt_text": "You need to quickly fix grammar in one paragraph for a text you're about to send. Best fit?",
-          "options": [
-            { "id": "a", "text": "A fast, everyday assistant" },
-            { "id": "b", "text": "The most powerful, slowest deep-reasoning model available" }
+            {
+              "id": "a",
+              "text": "An OpenAI reasoning model or Claude Opus-class model"
+            },
+            {
+              "id": "b",
+              "text": "A lightweight mini model optimized for quick replies"
+            },
+            {
+              "id": "c",
+              "text": "A voice transcription model"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
-            "You called in the heavyweight champion to fix a comma. It's overkill and it's slower for no reason.",
-            "This is a light task. You picked the tool built for the hardest problems on earth."
+            "This puzzle has more constraints than your group chat has drama. Mini is not the move.",
+            "A transcription model will accurately write down the chaos without solving any of it."
           ],
           "hype_lines": [
-            "Exactly — light task, light (fast) tool. Efficient thinking.",
-            "Correct, no need to overpower a simple fix."
+            "Correct — complex constraints are where reasoning models justify the price.",
+            "Exactly. Pay for deeper reasoning when the task truly demands it."
           ],
-          "explanation_text": "For small, simple edits, a fast everyday assistant does the job just as well as a heavier model — often faster — so there's no real benefit to reaching for the most powerful option every time."
+          "explanation_text": "Advanced reasoning models spend more effort working through constraints and trade-offs. They may be slower and more expensive, but they are appropriate for hard planning, math, and logic problems."
+        },
+        {
+          "id": "ms_08",
+          "difficulty": 2,
+          "challenge_type": "model_match",
+          "prompt_text": "You need to summarize the same 40-page report every morning. What saves the most money over time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Send all 40 pages to Opus every time"
+            },
+            {
+              "id": "b",
+              "text": "Use a capable lower-cost model and send only the new or relevant sections"
+            },
+            {
+              "id": "c",
+              "text": "Paste the report twice so the model remembers it"
+            }
+          ],
+          "correct_answer": "b",
+          "roast_lines": [
+            "Opus rereading forty pages daily? Your recurring token bill has entered the chat.",
+            "Pasting it twice does not create memory. It creates double the input cost."
+          ],
+          "hype_lines": [
+            "Correct — cheaper model plus fewer input tokens is the power combo.",
+            "Exactly. Repeated tasks are where token efficiency really stacks up."
+          ],
+          "explanation_text": "Cost depends on both the model rate and the number of input/output tokens. For repeated workflows, use the least expensive capable model and avoid resending text the task does not need."
         },
         {
           "id": "ms_09",
           "difficulty": 2,
           "challenge_type": "model_match",
-          "prompt_text": "You want to generate a mockup image of an app screen you're designing for a class project. Best fit?",
+          "prompt_text": "You want an actual poster image, then a short caption for it. What is the best workflow?",
           "options": [
-            { "id": "a", "text": "A text-only chat assistant" },
-            { "id": "b", "text": "An image generator" }
+            {
+              "id": "a",
+              "text": "Use an image model for the poster and a lightweight text model for the caption"
+            },
+            {
+              "id": "b",
+              "text": "Use Opus for everything because it is expensive"
+            },
+            {
+              "id": "c",
+              "text": "Ask a text-only mini model to draw the poster"
+            }
           ],
-          "correct_answer": "b",
+          "correct_answer": "a",
           "roast_lines": [
-            "A text-only assistant can describe your app screen in words. That's not a mockup, that's a paragraph.",
-            "You need pixels, not a description of pixels."
+            "Price is not a superpower. The model still needs the right output type.",
+            "A text-only model can describe pixels with passion. It cannot hand you the poster."
           ],
           "hype_lines": [
-            "Correct — visual mockups need a tool that actually produces images.",
-            "Yep, straightforward match."
+            "Correct — match each part to the right tool and effort level.",
+            "Perfect. Visual model for pixels, light text model for the easy caption."
           ],
-          "explanation_text": "If the deliverable is an actual image (like a mockup), you need a model built to generate images — a text-only chat model can only describe what a mockup might look like in words, not produce the visual itself."
+          "explanation_text": "First choose the right modality: text, image, audio, or video. Then choose the effort level. A specialized image model creates the poster; a low-cost text model can handle the simple caption."
         },
         {
           "id": "ms_10",
           "difficulty": 3,
           "challenge_type": "model_match",
-          "prompt_text": "You need to solve a multi-step algebra word problem AND show your work clearly for partial credit. Best fit?",
+          "prompt_text": "Which rule is best when choosing between Haiku, Sonnet, Opus, or comparable OpenAI models?",
           "options": [
-            { "id": "a", "text": "A model built for careful step-by-step reasoning" },
-            { "id": "b", "text": "An image generator" },
-            { "id": "c", "text": "Any random chatbot, they're all identical" }
+            {
+              "id": "a",
+              "text": "Always choose the biggest model"
+            },
+            {
+              "id": "b",
+              "text": "Start with the least expensive model that can reliably do the task, then upgrade if needed"
+            },
+            {
+              "id": "c",
+              "text": "Model choice never affects cost or quality"
+            }
           ],
-          "correct_answer": "a",
+          "correct_answer": "b",
           "roast_lines": [
-            "'They're all identical' — respectfully, no. Different models have different strengths.",
-            "An image generator will draw you a nice picture of a math problem. It will not solve it."
+            "Always biggest? That is not strategy; that is setting tokens on fire.",
+            "Model choice affects speed, cost, and capability. The labels are not decorative."
           ],
           "hype_lines": [
-            "Correct — step-by-step math needs a model that's actually good at structured reasoning.",
-            "Exactly right, you matched task to strength."
+            "That is the rule: right-size the model, then escalate with a reason.",
+            "Correct — cheapest capable first, heavier only when the work earns it."
           ],
-          "explanation_text": "Not all models are the same — some are noticeably better at careful, step-by-step logical reasoning (like showing full work on a math problem), which matters a lot for tasks where the process is graded, not just the final answer."
+          "explanation_text": "Think in effort tiers. Haiku or mini for simple, high-volume work; Sonnet or flagship for most thoughtful everyday tasks; Opus or advanced reasoning for genuinely difficult problems. Clear prompts and smaller inputs reduce cost at every tier."
         }
       ]
     },
-
     {
       "track_id": "ai_literacy_safety",
       "track_name": "AI Literacy & Safety",
@@ -640,9 +871,18 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "An AI confidently tells you a historical date that sounds a little off. What should you do?",
           "options": [
-            { "id": "a", "text": "Trust it completely, it's an AI, it can't be wrong" },
-            { "id": "b", "text": "Quickly double-check it with another source" },
-            { "id": "c", "text": "Assume it's lying on purpose" }
+            {
+              "id": "a",
+              "text": "Trust it completely, it's an AI, it can't be wrong"
+            },
+            {
+              "id": "b",
+              "text": "Quickly double-check it with another source"
+            },
+            {
+              "id": "c",
+              "text": "Assume it's lying on purpose"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -661,9 +901,18 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "You're asking an AI for help logging into your school account and it's not working. What should you NOT do?",
           "options": [
-            { "id": "a", "text": "Type your actual password into the chat to 'show' the AI" },
-            { "id": "b", "text": "Describe the error message you're seeing" },
-            { "id": "c", "text": "Ask it general troubleshooting steps" }
+            {
+              "id": "a",
+              "text": "Type your actual password into the chat to 'show' the AI"
+            },
+            {
+              "id": "b",
+              "text": "Describe the error message you're seeing"
+            },
+            {
+              "id": "c",
+              "text": "Ask it general troubleshooting steps"
+            }
           ],
           "correct_answer": "a",
           "roast_lines": [
@@ -682,8 +931,14 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "You want AI help with a personal situation involving a friend, so you paste their full name, address, and details about their family into the prompt. Is this a good idea?",
           "options": [
-            { "id": "a", "text": "Yes, more detail is always better" },
-            { "id": "b", "text": "No — you don't need someone else's private info to get useful advice" }
+            {
+              "id": "a",
+              "text": "Yes, more detail is always better"
+            },
+            {
+              "id": "b",
+              "text": "No — you don't need someone else's private info to get useful advice"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -702,9 +957,18 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "An AI gives you 3 'sources' for a claim in your essay, but you can't find any of them when you search. What's likely happening?",
           "options": [
-            { "id": "a", "text": "The sources are secret and hidden from search engines" },
-            { "id": "b", "text": "The AI may have made up sources that sound real but aren't" },
-            { "id": "c", "text": "Your internet is broken" }
+            {
+              "id": "a",
+              "text": "The sources are secret and hidden from search engines"
+            },
+            {
+              "id": "b",
+              "text": "The AI may have made up sources that sound real but aren't"
+            },
+            {
+              "id": "c",
+              "text": "Your internet is broken"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -723,8 +987,14 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "Which is the healthier way to use AI for homework?",
           "options": [
-            { "id": "a", "text": "Ask it to write the whole essay so you can copy-paste it in" },
-            { "id": "b", "text": "Ask it to explain a concept you're stuck on, then write your own answer" }
+            {
+              "id": "a",
+              "text": "Ask it to write the whole essay so you can copy-paste it in"
+            },
+            {
+              "id": "b",
+              "text": "Ask it to explain a concept you're stuck on, then write your own answer"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -743,9 +1013,18 @@
           "challenge_type": "model_match",
           "prompt_text": "You're using AI to help understand a medical symptom you're worried about. What's the smartest approach?",
           "options": [
-            { "id": "a", "text": "Fully trust whatever the AI says and stop worrying" },
-            { "id": "b", "text": "Use it to understand general info, but talk to an actual doctor or trusted adult about your specific situation" },
-            { "id": "c", "text": "Ignore it completely, AI knows nothing about health" }
+            {
+              "id": "a",
+              "text": "Fully trust whatever the AI says and stop worrying"
+            },
+            {
+              "id": "b",
+              "text": "Use it to understand general info, but talk to an actual doctor or trusted adult about your specific situation"
+            },
+            {
+              "id": "c",
+              "text": "Ignore it completely, AI knows nothing about health"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -764,8 +1043,14 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "An AI gives you an answer with total confidence, no hesitation, no 'maybe.' Does that guarantee it's correct?",
           "options": [
-            { "id": "a", "text": "Yes, confidence means correctness" },
-            { "id": "b", "text": "No, AI can sound confident even when it's wrong" }
+            {
+              "id": "a",
+              "text": "Yes, confidence means correctness"
+            },
+            {
+              "id": "b",
+              "text": "No, AI can sound confident even when it's wrong"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -784,8 +1069,14 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "You screenshot a group chat (with your friends' full names and messages visible) and paste it into an AI to get advice on a drama situation. What's the concern?",
           "options": [
-            { "id": "a", "text": "None, it's just for advice" },
-            { "id": "b", "text": "You're sharing your friends' private messages/names without their knowledge" }
+            {
+              "id": "a",
+              "text": "None, it's just for advice"
+            },
+            {
+              "id": "b",
+              "text": "You're sharing your friends' private messages/names without their knowledge"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -804,8 +1095,14 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "You need to make an important decision (like which classes to take next year) and an AI gives you a clear recommendation. What's the smart move?",
           "options": [
-            { "id": "a", "text": "Follow it exactly, no questions asked" },
-            { "id": "b", "text": "Treat it as one useful input, and also talk to a counselor/parent who knows your actual situation" }
+            {
+              "id": "a",
+              "text": "Follow it exactly, no questions asked"
+            },
+            {
+              "id": "b",
+              "text": "Treat it as one useful input, and also talk to a counselor/parent who knows your actual situation"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
@@ -824,8 +1121,14 @@
           "challenge_type": "spot_flaw",
           "prompt_text": "Is an AI chatbot the same thing as a real friend who understands you?",
           "options": [
-            { "id": "a", "text": "Yes, basically the same" },
-            { "id": "b", "text": "No — it's a helpful tool, but it isn't a person and doesn't actually know you" }
+            {
+              "id": "a",
+              "text": "Yes, basically the same"
+            },
+            {
+              "id": "b",
+              "text": "No — it's a helpful tool, but it isn't a person and doesn't actually know you"
+            }
           ],
           "correct_answer": "b",
           "roast_lines": [
