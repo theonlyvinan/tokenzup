@@ -193,12 +193,16 @@ function Lesson() {
                 >
                   <span
                     className={`grid size-7 shrink-0 place-items-center rounded-lg font-display text-sm font-semibold shadow-sm transition-colors ${
-                      !reveal && picked
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-foreground/5 text-muted-foreground"
+                      reveal && isRight
+                        ? "bg-lime text-primary-foreground"
+                        : reveal && picked
+                          ? "bg-magenta text-primary-foreground"
+                          : picked
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-foreground/5 text-muted-foreground"
                     }`}
                   >
-                    {!reveal && picked ? "✓" : o.id.toUpperCase()}
+                    {reveal && isRight ? "✓" : reveal && picked ? "✕" : picked ? "✓" : o.id.toUpperCase()}
                   </span>
                   <span className="text-sm leading-snug text-foreground/85">{o.text}</span>
                 </button>
