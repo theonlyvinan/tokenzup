@@ -27,7 +27,7 @@ export const Route = createFileRoute("/tokenwhiz")({
 
 const CREATORS = [
   {
-    name: "Srinivas Kunnavakkam Vinchimoor",
+    name: "Srinivas K Vinchimoor",
     grade: "Senior",
     school: "Moreau Catholic High School",
     location: "Hayward, CA",
