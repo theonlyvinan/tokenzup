@@ -12,13 +12,13 @@ export const Route = createFileRoute("/tokenwhiz")({
       {
         name: "description",
         content:
-          "TokenWhiz is the team behind TokenzUp. Meet Vinan Adhikesavan and Srinivas KV, the high school creators teaching teens how AI actually works.",
+          "TokenWhiz is the team behind TokenzUp. Meet Srinivas Kunnavakkam Vinchimoor and Vinan Adhikesavan, the high school creators teaching teens how AI actually works.",
       },
       { property: "og:title", content: "TokenWhiz — Meet the creators of TokenzUp" },
       {
         property: "og:description",
         content:
-          "Meet Vinan Adhikesavan and Srinivas KV, the creators of TokenzUp.",
+          "Meet Srinivas Kunnavakkam Vinchimoor and Vinan Adhikesavan, the creators of TokenzUp.",
       },
     ],
   }),
@@ -27,18 +27,18 @@ export const Route = createFileRoute("/tokenwhiz")({
 
 const CREATORS = [
   {
+    name: "Srinivas Kunnavakkam Vinchimoor",
+    grade: "Senior",
+    school: "Moreau Catholic High School",
+    location: "Hayward, CA",
+    avatar: srinivasAvatar.url,
+  },
+  {
     name: "Vinan Adhikesavan",
     grade: "Sophomore",
     school: "The College Preparatory School",
     location: "Oakland, CA",
     avatar: vinanAvatar.url,
-  },
-  {
-    name: "Srinivas KV",
-    grade: "Senior",
-    school: "Moreau Catholic High School",
-    location: "Hayward, CA",
-    avatar: srinivasAvatar.url,
   },
 ];
 
