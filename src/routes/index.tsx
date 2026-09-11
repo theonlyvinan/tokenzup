@@ -15,15 +15,15 @@ const TRACK_ICONS = {
 
 function BrandMark() {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2.5">
       <img
         src={logoAsset}
         alt="TokenzUp coin mascot"
-        width={36}
-        height={36}
-        className="size-9 rounded-full object-cover"
+        width={48}
+        height={48}
+        className="size-12 rounded-full object-cover"
       />
-      <span className="font-display text-lg font-semibold">TokenzUp</span>
+      <span className="font-display text-2xl font-semibold">TokenzUp</span>
     </div>
   );
 }
@@ -120,26 +120,12 @@ function Onboarding({ onPick }: { onPick: (a: string) => void }) {
 
 const TOKEN_DEMOS = [
   {
-    sentence: "That prompt was mid, no cap.",
-    tokens: ["That", " prompt", " was", " mid", ",", " no", " cap", "."],
+    sentence: "Unbelievable!",
+    tokens: ["Unbelievable", "!"],
   },
   {
-    sentence: "According to my calculations, that was catastrophically incorrect. Bazinga.",
-    tokens: [
-      "According",
-      " to",
-      " my",
-      " calculations",
-      ",",
-      " that",
-      " was",
-      " catastrophic",
-      "ally",
-      " incorrect",
-      ".",
-      " Bazinga",
-      ".",
-    ],
+    sentence: "That prompt was mid, no cap.",
+    tokens: ["That", " prompt", " was", " mid", ",", " no", " cap", "."],
   },
 ];
 
