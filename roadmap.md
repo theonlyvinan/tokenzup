@@ -18,3 +18,9 @@
 - [x] Refine app icon: thinner red circle, slimmer visible $ symbol
 - [x] Add subtle shading/depth to page design
 - [x] Change track progress bars from lines to dots
+- [x] Audit current files and all 168 Git commits for sensitive data
+- [x] Verify tracked `.env` contains public configuration only and add a safe environment template
+- [x] Resolve all known production dependency vulnerabilities
+- [x] Add an MIT license crediting Srinivas K Vinchimoor and Vinan Adhikesavan
+- [x] Prepare open-source README and GitHub publishing steps
+- [ ] Make the GitHub repository public (owner action in GitHub visibility settings)
