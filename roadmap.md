@@ -23,4 +23,5 @@
 - [x] Resolve all known production dependency vulnerabilities
 - [x] Add an MIT license crediting Srinivas K Vinchimoor and Vinan Adhikesavan
 - [x] Prepare open-source README and GitHub publishing steps
-- [ ] Make the GitHub repository public (owner action in GitHub visibility settings)
+- [x] Make the GitHub repository public (verified public: theonlyvinan/tokenzup)
+- [x] Submit TokenzUp gallery pull request to hackclub/capitol (PR #203)
